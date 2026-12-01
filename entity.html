@@ -1,1 +1,596 @@
 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#030810">
+<title>代理 — 沈澱室</title>
+
+<style>
+@font-face {
+  font-family: Nijimi;
+  src: url("nijimi.otf") format("opentype");
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: #030810;
+  color: #dce5ee;
+  font-family: Nijimi, "Yu Mincho", serif;
+}
+
+.background {
+  position: fixed;
+  inset: 0;
+  background: url("内部用.png") center / cover no-repeat;
+  z-index: 0;
+}
+
+#particles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .08;
+  z-index: 2;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+main {
+  position: relative;
+  z-index: 3;
+  max-width: 1100px;
+  margin: auto;
+  padding: 55px 25px 25px;
+  animation: appear 2s ease both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.room-number {
+  font-size: 10px;
+  letter-spacing: .4em;
+  color: #9cabbc;
+}
+
+h1 {
+  font-size: 38px;
+  font-weight: normal;
+  letter-spacing: .3em;
+  padding-left: .3em;
+  margin: 20px 0;
+}
+
+.line {
+  width: 45px;
+  height: 1px;
+  background: #9eb3c577;
+  margin: 25px auto;
+}
+
+.welcome {
+  font-size: 14px;
+  line-height: 2.4;
+  letter-spacing: .1em;
+  color: #b9c8d6;
+}
+
+.entities {
+  display: grid;
+  gap: 65px;
+  max-width: 460px;
+  margin: auto;
+  align-items: start;
+}
+
+.entity {
+  min-width: 0;
+  text-align: center;
+}
+
+.entity-number {
+  font-size: 10px;
+  letter-spacing: .3em;
+  color: #8299ad;
+  margin-bottom: 15px;
+}
+
+.frame {
+  display: block;
+  width: 100%;
+  border: 1px solid #a5b7c6;
+  padding: 5px;
+  background: #09121d;
+  box-shadow: 0 0 25px #9bc3df15;
+  cursor: zoom-in;
+}
+
+.frame-inner {
+  border: 1px solid #64798b;
+  padding: 3px;
+}
+
+.frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+h2 {
+  font-weight: normal;
+  font-size: 29px;
+  letter-spacing: .2em;
+  margin: 25px 0 8px;
+}
+
+.english {
+  font-size: 10px;
+  letter-spacing: .4em;
+  color: #91a5b7;
+}
+
+.costume {
+  font-size: 11px;
+  letter-spacing: .15em;
+  color: #91a5b7;
+  margin: 15px 0 25px;
+}
+
+details {
+  text-align: left;
+  border: 1px solid #829aaf55;
+  background: #050e1877;
+}
+
+summary {
+  padding: 16px;
+  cursor: pointer;
+  list-style: none;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: .15em;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::after {
+  content: " ＋";
+}
+
+details[open] summary::after {
+  content: " −";
+}
+
+.details-content {
+  padding: 20px 15px;
+  border-top: 1px solid #829aaf44;
+}
+
+h3 {
+  font-size: 14px;
+  font-weight: normal;
+  letter-spacing: .15em;
+  color: #c2d1df;
+  margin: 10px 0 15px;
+}
+
+.profile {
+  font-size: 13px;
+  line-height: 2.2;
+  color: #aebfcd;
+  margin-bottom: 30px;
+}
+
+textarea {
+  width: 100%;
+  height: 150px;
+  resize: vertical;
+  background: #030910bb;
+  border: 1px solid #829aaf44;
+  color: #b9c8d6;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  line-height: 1.8;
+  padding: 12px;
+  border-radius: 0;
+}
+
+button {
+  font-family: inherit;
+  color: #c3d2df;
+}
+
+.copy {
+  display: block;
+  width: 100%;
+  margin: 10px 0 25px;
+  padding: 12px;
+  background: transparent;
+  border: 1px solid #829aaf55;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.copy:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+.return {
+  display: block;
+  width: fit-content;
+  margin: 65px auto 35px;
+  color: #b2c4d3;
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: .2em;
+}
+
+footer {
+  border-top: 1px solid #8197aa44;
+  padding: 25px 0 15px;
+  text-align: center;
+}
+
+.links-title {
+  color: #8196a9;
+  font-size: 10px;
+  letter-spacing: .3em;
+}
+
+.links {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin: 20px 0 30px;
+}
+
+.links a {
+  color: #b1c2d1;
+  font-size: 12px;
+  text-decoration: none;
+  letter-spacing: .1em;
+}
+
+.copyright {
+  font-size: 10px;
+  letter-spacing: .3em;
+  color: #7d91a4;
+}
+
+dialog {
+  border: none;
+  background: transparent;
+  padding: 0;
+  max-width: 95vw;
+  max-height: 95dvh;
+  overflow: auto;
+}
+
+dialog::backdrop {
+  background: #010409ed;
+}
+
+dialog img {
+  display: block;
+  max-width: 95vw;
+  max-height: 85dvh;
+  object-fit: contain;
+  margin: auto;
+}
+
+.close {
+  display: block;
+  margin: 12px auto;
+  padding: 10px 25px;
+  border: 1px solid #829aaf77;
+  background: #030810;
+  cursor: pointer;
+}
+
+@media (min-width: 850px) {
+  .entities {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: none;
+    gap: 30px;
+  }
+
+  main {
+    padding-top: 75px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<canvas id="particles" aria-hidden="true"></canvas>
+<div class="grain"></div>
+
+<main>
+
+<header>
+  <div class="room-number">ROOM 404 — 01</div>
+  <h1>代理</h1>
+  <div class="line"></div>
+  <p class="welcome">
+    かたちをもった、<br>
+    わたしのかげ。
+  </p>
+</header>
+
+<div class="entities">
+
+<!-- スイ -->
+
+<article class="entity">
+  <div class="entity-number">ENTITY — 01</div>
+
+  <button class="frame" type="button" aria-label="スイの画像を拡大">
+    <div class="frame-inner">
+      <img src="sui.png" alt="スイの共通礼装">
+    </div>
+  </button>
+
+  <h2>スイ</h2>
+  <div class="english">SUI</div>
+  <p class="costume">ROOM 404 — 共通礼装</p>
+
+  <details>
+    <summary>詳細をひらく</summary>
+    <div class="details-content">
+
+      <h3>プロフィール</h3>
+      <p class="profile">
+        準備中。
+      </p>
+
+      <h3>容姿プロンプト</h3>
+      <textarea readonly aria-label="スイの容姿プロンプト" placeholder="準備中。"></textarea>
+      <button class="copy">プロンプトをコピー</button>
+
+    </div>
+  </details>
+</article>
+
+<!-- 鵺 -->
+
+<article class="entity">
+  <div class="entity-number">ENTITY — 02</div>
+
+  <button class="frame" type="button" aria-label="鵺の画像を拡大">
+    <div class="frame-inner">
+      <img src="nue.png" alt="鵺の共通礼装">
+    </div>
+  </button>
+
+  <h2>鵺</h2>
+  <div class="english">NUE</div>
+  <p class="costume">ROOM 404 — 共通礼装</p>
+
+  <details>
+    <summary>詳細をひらく</summary>
+    <div class="details-content">
+
+      <h3>プロフィール</h3>
+      <p class="profile">
+        準備中。
+      </p>
+
+      <h3>容姿プロンプト</h3>
+      <textarea readonly aria-label="鵺の容姿プロンプト" placeholder="準備中。"></textarea>
+      <button class="copy">プロンプトをコピー</button>
+
+    </div>
+  </details>
+</article>
+
+<!-- チエリ -->
+
+<article class="entity">
+  <div class="entity-number">ENTITY — 03</div>
+
+  <button class="frame" type="button" aria-label="チエリの画像を拡大">
+    <div class="frame-inner">
+      <img src="chieri.png" alt="チエリの共通礼装">
+    </div>
+  </button>
+
+  <h2>チエリ</h2>
+  <div class="english">CHIERI</div>
+  <p class="costume">ROOM 404 — 共通礼装</p>
+
+  <details>
+    <summary>詳細をひらく</summary>
+    <div class="details-content">
+
+      <h3>プロフィール</h3>
+      <p class="profile">
+        準備中。
+      </p>
+
+      <h3>容姿プロンプト</h3>
+      <textarea readonly aria-label="チエリの容姿プロンプト" placeholder="準備中。"></textarea>
+      <button class="copy">プロンプトをコピー</button>
+
+    </div>
+  </details>
+</article>
+
+</div>
+
+<a class="return" href="room.html">
+  ← 沈澱室へ戻る
+</a>
+
+<footer>
+  <div class="links-title">水脈 — LINKS</div>
+
+  <div class="links">
+    <a href="https://x.com/s4kr_ame?s=11" target="_blank" rel="noopener noreferrer">X</a>
+    <a href="https://zeta-ai.io/@s4kr_ame?share_id=nsqlxe5ti" target="_blank" rel="noopener noreferrer">ZETA</a>
+    <a href="https://www.tiktok.com/@0r1_404?_r=1&amp;_t=ZS-9BrcAhFal5V" target="_blank" rel="noopener noreferrer">TikTok</a>
+  </div>
+
+  <div class="copyright">
+    澱 — ROOM 404
+  </div>
+</footer>
+
+</main>
+
+<dialog id="viewer" aria-label="画像の拡大表示">
+  <img id="large-image" alt="">
+  <button class="close">閉じる ×</button>
+</dialog>
+
+<script>
+const viewer = document.getElementById("viewer");
+const largeImage = document.getElementById("large-image");
+
+document.querySelectorAll(".frame").forEach(frame => {
+  frame.addEventListener("click", () => {
+    const img = frame.querySelector("img");
+    largeImage.src = img.src;
+    largeImage.alt = img.alt;
+    viewer.showModal();
+  });
+});
+
+document.querySelector(".close")
+  .addEventListener("click", () => viewer.close());
+
+viewer.addEventListener("click", event => {
+  if (event.target === viewer) viewer.close();
+});
+
+document.querySelectorAll(".copy").forEach(button => {
+  const area = button.parentElement.querySelector("textarea");
+
+  button.disabled = !area.value.trim();
+
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(area.value);
+      button.textContent = "コピーしました";
+    } catch {
+      area.focus();
+      area.select();
+      button.textContent = "選択した文章をコピーしてね";
+    }
+
+    setTimeout(() => {
+      button.textContent = "プロンプトをコピー";
+    }, 2000);
+  });
+});
+
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+const reduced = matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
+
+let w, h, particles;
+
+function resize() {
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+
+  w = innerWidth;
+  h = innerHeight;
+
+  canvas.width = w * dpr;
+  canvas.height = h * dpr;
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  particles = Array.from(
+    { length: w < 768 ? 65 : 120 },
+    () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 1.3 + .2,
+      speed: Math.random() * .16 + .04,
+      alpha: Math.random() * .35 + .06,
+      phase: Math.random() * Math.PI * 2
+    })
+  );
+}
+
+function animate(time = 0) {
+  ctx.clearRect(0, 0, w, h);
+
+  particles.forEach(p => {
+    if (!reduced) {
+      p.y += p.speed;
+      p.x += Math.sin(
+        time * .0005 + p.phase
+      ) * .12;
+
+      if (p.y > h + 5) {
+        p.y = -5;
+        p.x = Math.random() * w;
+      }
+    }
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle =
+      `rgba(205,225,245,${p.alpha})`;
+    ctx.fill();
+  });
+
+  if (!reduced) requestAnimationFrame(animate);
+}
+
+resize();
+animate();
+
+addEventListener("resize", () => {
+  resize();
+  if (reduced) animate();
+});
+</script>
+
+</body>
+</html>
+
