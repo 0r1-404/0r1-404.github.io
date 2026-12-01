@@ -349,20 +349,16 @@ function dive() {
   blackout.style.opacity = "1";
 
   setTimeout(() => {
-    entrance.style.display = "none";
-    background.style.opacity = "0";
-    abyss.style.opacity = "1";
-    light.style.opacity = "0";
-    light.style.animation = "none";
-    inside.style.display = "flex";
-
-    setTimeout(() => {
-      blackout.style.opacity = "0";
-      changing = false;
-      inside.querySelector("button").focus();
-    }, reduced ? 0 : 500);
+    location.href = "room.html";
   }, reduced ? 0 : 1500);
 }
+
+addEventListener("pageshow", () => {
+  changing = false;
+  entrance.style.opacity = "1";
+  entrance.style.transform = "none";
+  blackout.style.opacity = "0";
+});
 
 function surface() {
   if (changing) return;
