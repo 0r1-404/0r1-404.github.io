@@ -1,6 +1,392 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>404号室 — 私設創作標本室</title><style>
-:root{--paper:#e5dfd2;--ink:#39332e;--line:#a69a88;--rose:#634047}*{box-sizing:border-box}body{margin:0;background:#24211f;color:var(--ink);font-family:'Yu Mincho','Hiragino Mincho ProN',serif;line-height:1.9}main{max-width:720px;margin:24px auto;padding:12px;background:var(--paper);box-shadow:0 10px 50px #0006}article{border:1px solid var(--line);outline:1px solid var(--line);outline-offset:-6px;padding:clamp(24px,6vw,52px);min-height:85vh;background:radial-gradient(ellipse at center,#f1ece1,transparent 80%)}header,footer,.entrance{text-align:center}small,.sub{font-size:12px;letter-spacing:.15em;color:#776b5d}h1{font-size:clamp(32px,8vw,52px);font-weight:normal;letter-spacing:.16em;margin:12px 0}h2{font-weight:normal;letter-spacing:.12em}hr{border:0;border-top:1px solid var(--line);margin:24px 0}a{color:var(--ink);text-decoration:none}a:hover,a:focus-visible{color:var(--rose);text-decoration:underline}button,.button{display:inline-block;font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);padding:10px 28px;cursor:pointer;margin:18px 0}nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-size:13px}.entry{display:block;border-bottom:1px solid #bcb2a2;padding:16px 0}.entry span{display:block;font-size:12px;color:#776b5d}.entry b{font-weight:normal}.num{display:inline!important;margin-right:14px}.ornament{font-size:26px;color:var(--rose)}.specimen{width:150px;max-width:100%;margin:18px auto;display:block}.page{display:none}.page.active{display:block;animation:appear .5s ease}@keyframes appear{from{opacity:0}to{opacity:1}}@media(prefers-reduced-motion:reduce){.page.active{animation:none}}@media(max-width:740px){main{margin:12px}}footer{margin-top:40px} .placeholder{border:1px solid var(--line);padding:24px;text-align:center;color:#776b5d}
-</style></head><body><main><article><header><div class="ornament">❦ ───── ❦</div><small>Cabinet of Personal Specimens</small></header><section id="home" class="page entrance active"><svg class="specimen" viewBox="0 0 180 240" role="img" aria-label="花を収めた標本瓶"><path d="M8 232V90a82 82 0 0 1 164 0v142Z" fill="#39332e"/><path d="M15 225V90a75 75 0 0 1 150 0v135Z" fill="#c3bdb1" stroke="#a69a88"/><g stroke="#777568" fill="none"><rect x="62" y="47" width="56" height="20" rx="2" fill="#48413a"/><path d="M66 67v12Q48 89 48 108v88q0 10 10 10h64q10 0 10-10v-88q0-19-18-29V67Z" fill="#a9b1a5" fill-opacity=".55"/><path d="M54 120h72v76q0 4-4 4H58q-4 0-4-4Z" fill="#939b96" fill-opacity=".3"/><path d="M58 103v79" stroke="#f5f0e6" stroke-width="3"/><path d="M90 181Q78 145 95 105M86 153Q62 142 67 130Q85 134 86 153M88 139Q112 132 112 119Q93 122 88 139"/><g fill="#d4c9b4"><ellipse cx="95" cy="94" rx="5" ry="11"/><ellipse cx="95" cy="94" rx="5" ry="11" transform="rotate(72 95 105)"/><ellipse cx="95" cy="94" rx="5" ry="11" transform="rotate(144 95 105)"/><ellipse cx="95" cy="94" rx="5" ry="11" transform="rotate(216 95 105)"/><ellipse cx="95" cy="94" rx="5" ry="11" transform="rotate(288 95 105)"/></g><circle cx="95" cy="105" r="4" fill="#817362"/><ellipse cx="90" cy="178" rx="15" ry="6" transform="rotate(-18 90 178)" stroke-width="2"/><rect x="66" y="186" width="48" height="15" fill="#e5dfd2"/></g><text x="90" y="197" font-size="9" text-anchor="middle" fill="#39332e">No. 404</text></svg><h1>404号室</h1><div class="sub">ROOM No. 404</div><p>忘れたくないものを、<br>ひとつずつ、此処に。</p><a class="button" href="#catalogue">扉を開ける</a></section><section id="catalogue" class="page"><h1>収蔵目録</h1><p class="sub">Catalogue</p><div id="entries"></div></section><section id="detail" class="page"><div id="content"></div><a class="button" href="#catalogue">目録へ戻る</a></section><footer><hr><nav><a href="#home">入口</a><a href="#catalogue">収蔵目録</a><a href="#guide">閲覧案内</a></nav><p class="ornament">❧</p><small>404号室 / Since 2026<br>404 Not Found</small></footer></article></main><script>
-// 公開用の情報だけをここに追加してください。
-const rooms=[['about','管理人室','この部屋の持ち主。'],['avatar','代理標本','鵺についての記録。'],['characters','人物標本','創作人物たちの記録。'],['stories','物語標本','公開プロットと物語の断片。'],['gallery','展示室','描いたもの、頂いたもの。'],['guide','閲覧案内','この部屋を訪れた方へ。'],['log','記録簿','この部屋の更新記録。']];
-const entries=document.getElementById('entries');rooms.forEach((r,i)=>{const a=document.createElement('a');a.className='entry';a.href='#'+r[0];a.innerHTML='<span class="num">No. 0'+(i+1)+'</span><b>'+r[1]+'</b><span>'+r[2]+'</span>';entries.append(a)});function show(){const id=location.hash.slice(1)||'home';const r=rooms.find(r=>r[0]===id);document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));if(r){document.getElementById('content').innerHTML='<p class="sub">SPECIMEN / No. 0'+(rooms.indexOf(r)+1)+'</p><h2>'+r[1]+'</h2><p>'+r[2]+'</p><div class="placeholder">収蔵準備中</div>';document.getElementById('detail').classList.add('active')}else{document.getElementById(id==='catalogue'?'catalogue':'home').classList.add('active')}window.scrollTo(0,0)}window.addEventListener('hashchange',show);show();</script></body></html>
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#030810">
+<title>404号室 — 沈澱室</title>
+
+<style>
+@font-face {
+  font-family: Nijimi;
+  src: url("nijimi.otf") format("opentype");
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: #030810;
+  color: #dce5ee;
+  font-family: Nijimi, "Yu Mincho", serif;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.background {
+  position: fixed;
+  inset: 0;
+  background: url("PC入口.png") center center / cover no-repeat;
+  z-index: 0;
+  transition: opacity 2s ease;
+}
+
+@media (max-width: 767px) {
+  .background {
+    background-image: url("スマホ入口.png");
+  }
+}
+
+.abyss {
+  position: fixed;
+  inset: 0;
+  background: url("内部用.png") center center / cover no-repeat;
+  opacity: 0;
+  z-index: 0;
+  transition: opacity 2s ease;
+}
+
+.light {
+  position: fixed;
+  inset: -20%;
+  pointer-events: none;
+  background: conic-gradient(
+    from 150deg at 55% 12%,
+    transparent 0deg,
+    rgba(170,220,255,.08) 12deg,
+    transparent 24deg,
+    rgba(180,220,255,.12) 36deg,
+    transparent 49deg,
+    rgba(160,210,255,.07) 62deg,
+    transparent 80deg
+  );
+  filter: blur(18px);
+  mix-blend-mode: screen;
+  animation: sway 12s ease-in-out infinite alternate;
+  z-index: 1;
+  transition: opacity 2s;
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-8deg) scale(1.05);
+    opacity: .35;
+  }
+  to {
+    transform: rotate(8deg) scale(1.15);
+    opacity: .85;
+  }
+}
+
+#particles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  opacity: .10;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.entrance {
+  position: relative;
+  z-index: 4;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 15vh 24px 90px;
+  animation: emerge 3s ease both;
+  transition: opacity 1.5s, transform 2s;
+}
+
+@keyframes emerge {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.room-number {
+  font-size: 11px;
+  letter-spacing: .5em;
+  color: #acbdcd;
+}
+
+h1 {
+  font-size: clamp(44px, 10vw, 76px);
+  font-weight: normal;
+  letter-spacing: .25em;
+  padding-left: .25em;
+  margin: 20px 0 8px;
+  text-shadow: 0 0 25px #b4d5ef55;
+}
+
+.subtitle {
+  font-size: 10px;
+  letter-spacing: .65em;
+  color: #a0b3c5;
+}
+
+.poem {
+  margin: 42px 0 34px;
+  font-size: 15px;
+  letter-spacing: .13em;
+  line-height: 2.2;
+  text-shadow: 0 0 12px #000;
+}
+
+button {
+  font-family: inherit;
+  color: #dce5ee;
+  cursor: pointer;
+}
+
+.dive {
+  background: rgba(4,12,22,.35);
+  border: 1px solid #9cb3c777;
+  padding: 14px 38px;
+  font-size: 17px;
+  letter-spacing: .5em;
+  transition: background .6s, box-shadow .6s;
+}
+
+.dive:hover {
+  background: #8caec52a;
+  box-shadow: 0 0 25px #a3d4ee33;
+}
+
+.footer {
+  position: absolute;
+  bottom: 25px;
+  font-size: 10px;
+  letter-spacing: .3em;
+  color: #899bac;
+}
+
+.blackout {
+  position: fixed;
+  inset: 0;
+  background: #02050a;
+  z-index: 20;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.5s ease;
+}
+
+.inside {
+  position: relative;
+  z-index: 4;
+  min-height: 100svh;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 24px;
+}
+
+.inside h2 {
+  font-size: 32px;
+  font-weight: normal;
+  letter-spacing: .3em;
+}
+
+.inside p {
+  color: #a8b8c8;
+  line-height: 2.2;
+  letter-spacing: .15em;
+}
+
+.return {
+  margin-top: 35px;
+  background: transparent;
+  border: 0;
+  padding: 15px;
+  letter-spacing: .3em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="abyss"></div>
+<div class="light"></div>
+<canvas id="particles" aria-hidden="true"></canvas>
+<div class="grain"></div>
+<div class="blackout"></div>
+
+<main class="entrance">
+  <div class="room-number">ROOM 404</div>
+  <h1>沈澱室</h1>
+  <div class="subtitle">SEDIMENT</div>
+
+  <p class="poem">
+    星の降る海に、<br>
+    空想は沈む。
+  </p>
+
+  <button class="dive" onclick="dive()">潜水</button>
+
+  <div class="footer">© 澱 — ROOM 404</div>
+</main>
+
+<section class="inside" aria-label="沈澱室内部">
+  <div class="room-number">ROOM 404</div>
+  <h2>沈澱室</h2>
+  <p>
+    ようこそ、海の底へ。<br>
+    此処には、まだ何もない。<br>
+    やがて、空想が降り積もる。
+  </p>
+  <button class="return" onclick="surface()">浮上 ↑</button>
+</section>
+
+<script>
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+let w, h, particles;
+
+function resize() {
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  w = innerWidth;
+  h = innerHeight;
+  canvas.width = w * dpr;
+  canvas.height = h * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  particles = Array.from(
+    { length: w < 768 ? 85 : 150 },
+    () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 1.4 + .2,
+      speed: Math.random() * .22 + .05,
+      alpha: Math.random() * .45 + .08,
+      phase: Math.random() * Math.PI * 2
+    })
+  );
+}
+
+function animate(time = 0) {
+  ctx.clearRect(0, 0, w, h);
+
+  particles.forEach(p => {
+    if (!reduced) {
+      p.y += p.speed;
+      p.x += Math.sin(time * .0005 + p.phase) * .13;
+
+      if (p.y > h + 5) {
+        p.y = -5;
+        p.x = Math.random() * w;
+      }
+    }
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(205,225,245,${p.alpha})`;
+    ctx.fill();
+  });
+
+  if (!reduced) requestAnimationFrame(animate);
+}
+
+resize();
+animate();
+addEventListener("resize", () => {
+  resize();
+  if (reduced) animate();
+});
+
+const entrance = document.querySelector(".entrance");
+const inside = document.querySelector(".inside");
+const background = document.querySelector(".background");
+const abyss = document.querySelector(".abyss");
+const light = document.querySelector(".light");
+const blackout = document.querySelector(".blackout");
+
+let changing = false;
+
+function dive() {
+  if (changing) return;
+  changing = true;
+
+  entrance.style.opacity = "0";
+  entrance.style.transform = "translateY(-35px)";
+  blackout.style.opacity = "1";
+
+  setTimeout(() => {
+    entrance.style.display = "none";
+    background.style.opacity = "0";
+    abyss.style.opacity = "1";
+    light.style.opacity = "0";
+    light.style.animation = "none";
+    inside.style.display = "flex";
+
+    setTimeout(() => {
+      blackout.style.opacity = "0";
+      changing = false;
+      inside.querySelector("button").focus();
+    }, reduced ? 0 : 500);
+  }, reduced ? 0 : 1500);
+}
+
+function surface() {
+  if (changing) return;
+  changing = true;
+  blackout.style.opacity = "1";
+
+  setTimeout(() => {
+    inside.style.display = "none";
+    abyss.style.opacity = "0";
+    background.style.opacity = "1";
+    light.style.opacity = "";
+    light.style.animation = "";
+    entrance.style.display = "flex";
+    entrance.style.opacity = "1";
+    entrance.style.transform = "none";
+
+    setTimeout(() => {
+      blackout.style.opacity = "0";
+      changing = false;
+      entrance.querySelector("button").focus();
+    }, reduced ? 0 : 500);
+  }, reduced ? 0 : 1500);
+}
+</script>
+
+</body>
+</html>
