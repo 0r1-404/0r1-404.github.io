@@ -73,7 +73,7 @@ main {
 
 header {
   text-align: center;
-  margin-bottom: 50px;
+  margin-bottom: 60px;
 }
 
 .room-number {
@@ -106,7 +106,8 @@ h1 {
 
 .entities {
   display: grid;
-  gap: 65px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 55px;
   max-width: 460px;
   margin: auto;
   align-items: start;
@@ -121,22 +122,29 @@ h1 {
   font-size: 10px;
   letter-spacing: .3em;
   color: #8299ad;
-  margin-bottom: 15px;
+  margin-bottom: 20px;
 }
 
 .frame {
   display: block;
   width: 100%;
-  border: 1px solid #a5b7c6;
   padding: 5px;
-  background: #09121d;
-  box-shadow: 0 0 25px #9bc3df15;
+  border: 1px solid #a5b7c6;
+  background: linear-gradient(
+    135deg,
+    #566572,
+    #192631 30%,
+    #344653 70%,
+    #8295a3
+  );
+  box-shadow: 0 4px 20px #0008;
   cursor: zoom-in;
 }
 
 .frame-inner {
-  border: 1px solid #64798b;
   padding: 3px;
+  border: 1px solid #a5b7c677;
+  background: #030810;
 }
 
 .frame img {
@@ -145,39 +153,43 @@ h1 {
   height: auto;
 }
 
-h2 {
+.frame:hover {
+  box-shadow: 0 0 25px #a5d4ed33;
+}
+
+.entity-name {
+  font-size: 28px;
   font-weight: normal;
-  font-size: 29px;
   letter-spacing: .2em;
   margin: 25px 0 8px;
 }
 
-.english {
+.roman {
   font-size: 10px;
   letter-spacing: .4em;
-  color: #91a5b7;
+  color: #9eb3c5;
 }
 
-.costume {
-  font-size: 11px;
+.costume-label {
+  font-size: 10px;
   letter-spacing: .15em;
-  color: #91a5b7;
+  color: #8299ad;
   margin: 15px 0 25px;
 }
 
 details {
-  text-align: left;
   border: 1px solid #829aaf55;
-  background: #050e1877;
+  background: #050e1888;
+  text-align: left;
 }
 
 summary {
-  padding: 16px;
+  padding: 16px 10px;
   cursor: pointer;
   list-style: none;
-  text-align: center;
   font-size: 13px;
   letter-spacing: .15em;
+  text-align: center;
 }
 
 summary::-webkit-details-marker {
@@ -192,65 +204,183 @@ details[open] summary::after {
   content: " −";
 }
 
-.details-content {
+.detail-content {
   padding: 20px 15px;
   border-top: 1px solid #829aaf44;
 }
 
-h3 {
-  font-size: 14px;
-  font-weight: normal;
+.prompt-section {
+  margin-bottom: 28px;
+}
+
+.prompt-section:last-child {
+  margin-bottom: 0;
+}
+
+.section-label {
+  display: block;
+  color: #a5bacb;
+  font-size: 11px;
   letter-spacing: .15em;
-  color: #c2d1df;
-  margin: 10px 0 15px;
+  margin-bottom: 14px;
 }
 
-.profile {
-  font-size: 13px;
-  line-height: 2.2;
-  color: #aebfcd;
-  margin-bottom: 30px;
-}
-
-textarea {
-  width: 100%;
-  height: 150px;
-  resize: vertical;
-  background: #030910bb;
-  border: 1px solid #829aaf44;
-  color: #b9c8d6;
-  font-family: Georgia, serif;
-  font-size: 12px;
-  line-height: 1.8;
-  padding: 12px;
-  border-radius: 0;
-}
-
-button {
-  font-family: inherit;
-  color: #c3d2df;
-}
-
-.copy {
+.prompt-box {
   display: block;
   width: 100%;
-  margin: 10px 0 25px;
+  min-height: 170px;
   padding: 12px;
-  background: transparent;
-  border: 1px solid #829aaf55;
-  cursor: pointer;
+  border: 1px solid #829aaf44;
+  border-radius: 0;
+  background: #020810bb;
+  color: #b9c8d6;
+  font-family: Arial, sans-serif;
   font-size: 12px;
+  line-height: 1.8;
+  resize: vertical;
+  overflow: auto;
 }
 
-.copy:disabled {
-  opacity: .45;
-  cursor: default;
+.copy-button {
+  display: block;
+  width: 100%;
+  padding: 12px 8px;
+  margin-top: 10px;
+  border: 1px solid #829aaf66;
+  border-radius: 0;
+  background: #0a152099;
+  color: #c3d2df;
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: .1em;
+  cursor: pointer;
+}
+
+.copy-button:hover {
+  background: #263b4d99;
+}
+
+.copy-button:focus-visible,
+summary:focus-visible,
+.frame:focus-visible {
+  outline: 2px solid #b9d7e9;
+  outline-offset: 3px;
+}
+
+.notes {
+  border-top: 1px solid #829aaf44;
+  padding-top: 20px;
+  margin-top: 25px;
+}
+
+.notes p {
+  font-size: 12px;
+  line-height: 2.3;
+  color: #aebfcd;
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+/* 共通衣装 */
+
+.wardrobe {
+  max-width: 850px;
+  margin: 85px auto 0;
+  padding-top: 45px;
+  border-top: 1px solid #829aaf55;
+}
+
+.wardrobe-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.wardrobe-heading {
+  font-size: 27px;
+  font-weight: normal;
+  letter-spacing: .2em;
+  margin: 20px 0;
+}
+
+.collection {
+  padding: 20px 15px;
+  border: 1px solid #829aaf55;
+  background: #050e1888;
+}
+
+.collection-images {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  align-items: start;
+}
+
+.collection-image {
+  min-width: 0;
+  text-align: center;
+}
+
+.collection-image .frame {
+  padding: 3px;
+}
+
+.collection-image .frame-inner {
+  padding: 2px;
+}
+
+.collection-image .roman {
+  font-size: 9px;
+  letter-spacing: .15em;
+  margin-top: 10px;
+}
+
+.collection-number {
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: .3em;
+  color: #8299ad;
+  margin-top: 30px;
+}
+
+.collection-title {
+  font-size: 23px;
+  font-weight: normal;
+  text-align: center;
+  letter-spacing: .15em;
+  line-height: 1.8;
+  margin: 18px 0;
+}
+
+.collection-description {
+  text-align: center;
+  font-size: 12px;
+  line-height: 2.5;
+  letter-spacing: .1em;
+  color: #b1c2d1;
+}
+
+.palette {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 25px 0 35px;
+}
+
+.palette span {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid #8299ad77;
+}
+
+.collection .prompt-box {
+  min-height: 230px;
 }
 
 .return {
   display: block;
   width: fit-content;
-  margin: 65px auto 35px;
+  margin: 55px auto 35px;
   color: #b2c4d3;
   text-decoration: none;
   font-size: 13px;
@@ -289,9 +419,12 @@ footer {
   color: #7d91a4;
 }
 
+/* 画像の拡大表示 */
+
 dialog {
   border: none;
   background: transparent;
+  color: #dce5ee;
   padding: 0;
   max-width: 95vw;
   max-height: 95dvh;
@@ -299,15 +432,22 @@ dialog {
 }
 
 dialog::backdrop {
-  background: #010409ed;
+  background: #010409f2;
 }
 
 dialog img {
   display: block;
   max-width: 95vw;
-  max-height: 85dvh;
+  max-height: 78dvh;
   object-fit: contain;
   margin: auto;
+}
+
+.viewer-title {
+  text-align: center;
+  font-size: 13px;
+  margin: 15px 0;
+  letter-spacing: .15em;
 }
 
 .close {
@@ -316,18 +456,28 @@ dialog img {
   padding: 10px 25px;
   border: 1px solid #829aaf77;
   background: #030810;
+  color: #c3d2df;
+  font-family: inherit;
   cursor: pointer;
 }
 
 @media (min-width: 850px) {
+  main {
+    padding-top: 75px;
+  }
+
   .entities {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     max-width: none;
     gap: 30px;
   }
 
-  main {
-    padding-top: 75px;
+  .collection {
+    padding: 30px;
+  }
+
+  .collection-images {
+    gap: 20px;
   }
 }
 
@@ -358,105 +508,57 @@ dialog img {
   </p>
 </header>
 
-<div class="entities">
+<div class="entities" id="entities"></div>
 
-<!-- スイ -->
+<section class="wardrobe">
 
-<article class="entity">
-  <div class="entity-number">ENTITY — 01</div>
+  <div class="wardrobe-header">
+    <div class="room-number">ROOM 404 — WARDROBE</div>
+    <h2 class="wardrobe-heading">共通衣装</h2>
+    <div class="line"></div>
+    <p class="welcome">
+      おなじうみのそこに、<br>
+      ねむるもの。
+    </p>
+  </div>
 
-  <button class="frame" type="button" aria-label="スイの画像を拡大">
-    <div class="frame-inner">
-      <img src="sui.png" alt="スイの共通礼装">
+  <article class="collection">
+
+    <div class="collection-images" id="collection-images"></div>
+
+    <div class="collection-number">
+      COLLECTION — 001
     </div>
-  </button>
 
-  <h2>スイ</h2>
-  <div class="english">SUI</div>
-  <p class="costume">ROOM 404 — 共通礼装</p>
+    <h3 class="collection-title">
+      沈澱室 — 共通礼装
+    </h3>
 
-  <details>
-    <summary>詳細をひらく</summary>
-    <div class="details-content">
+    <p class="collection-description">
+      ほしのひかりも、とどかぬそこへ。<br>
+      おなじしじまを、まとって。
+    </p>
 
-      <h3>プロフィール</h3>
-      <p class="profile">
-        準備中。
-      </p>
-
-      <h3>容姿プロンプト</h3>
-      <textarea readonly aria-label="スイの容姿プロンプト" placeholder="準備中。"></textarea>
-      <button class="copy">プロンプトをコピー</button>
-
+    <div class="palette" aria-label="共通礼装のカラーパレット">
+      <span style="background:#08090d"></span>
+      <span style="background:#101c36"></span>
+      <span style="background:#28264d"></span>
+      <span style="background:#666b75"></span>
+      <span style="background:#bdc5d1"></span>
+      <span style="background:#eeeef0"></span>
     </div>
-  </details>
-</article>
 
-<!-- 鵺 -->
+    <div id="common-prompt"></div>
 
-<article class="entity">
-  <div class="entity-number">ENTITY — 02</div>
-
-  <button class="frame" type="button" aria-label="鵺の画像を拡大">
-    <div class="frame-inner">
-      <img src="nue.png" alt="鵺の共通礼装">
+    <div class="notes">
+      <div class="section-label">NOTES — 補足</div>
+      <p>衣装のデザインは固定していません。
+それぞれの容姿に合わせて、自由に仕立てていただけます。</p>
     </div>
-  </button>
 
-  <h2>鵺</h2>
-  <div class="english">NUE</div>
-  <p class="costume">ROOM 404 — 共通礼装</p>
+  </article>
 
-  <details>
-    <summary>詳細をひらく</summary>
-    <div class="details-content">
-
-      <h3>プロフィール</h3>
-      <p class="profile">
-        準備中。
-      </p>
-
-      <h3>容姿プロンプト</h3>
-      <textarea readonly aria-label="鵺の容姿プロンプト" placeholder="準備中。"></textarea>
-      <button class="copy">プロンプトをコピー</button>
-
-    </div>
-  </details>
-</article>
-
-<!-- チエリ -->
-
-<article class="entity">
-  <div class="entity-number">ENTITY — 03</div>
-
-  <button class="frame" type="button" aria-label="チエリの画像を拡大">
-    <div class="frame-inner">
-      <img src="chieri.png" alt="チエリの共通礼装">
-    </div>
-  </button>
-
-  <h2>チエリ</h2>
-  <div class="english">CHIERI</div>
-  <p class="costume">ROOM 404 — 共通礼装</p>
-
-  <details>
-    <summary>詳細をひらく</summary>
-    <div class="details-content">
-
-      <h3>プロフィール</h3>
-      <p class="profile">
-        準備中。
-      </p>
-
-      <h3>容姿プロンプト</h3>
-      <textarea readonly aria-label="チエリの容姿プロンプト" placeholder="準備中。"></textarea>
-      <button class="copy">プロンプトをコピー</button>
-
-    </div>
-  </details>
-</article>
-
-</div>
+</section>
 
 <a class="return" href="room.html">
   ← 沈澱室へ戻る
@@ -480,21 +582,293 @@ dialog img {
 
 <dialog id="viewer" aria-label="画像の拡大表示">
   <img id="large-image" alt="">
-  <button class="close">閉じる ×</button>
+  <div class="viewer-title" id="viewer-title"></div>
+  <button class="close" type="button">閉じる ×</button>
 </dialog>
 
 <script>
+
+// ========================================
+// 代理の情報
+// ========================================
+
+const entities = [
+
+  {
+    name: "スイ",
+    roman: "SUI",
+    image: "sui.png",
+
+    appearance: `solo adult man, androgynous appearance, slender silhouette, very pale porcelain skin, cool gray eyes, half-lidded eyes, calm detached expression, muted steel-blue hair, jellyfish haircut, rounded layered upper hair, long wispy lower layers past shoulders, soft uneven bangs, long face-framing strands, slightly messy airy hair, multiple silver ear piercings, small silver hoop earrings, silver helix piercings, silver ear cuffs`,
+
+    outfit: `Y2K tech punk streetwear, black and washed charcoal color palette, oversized black short-sleeve game shirt, white double stripes on sleeves, black arm warmers, oversized washed black denim long shorts, knee-length, very wide baggy silhouette, large cargo pockets, hanging denim straps, silver hardware, black high-top platform sneakers, thick off-white soles, light-colored laces, multiple thin silver rings, dark alternative aesthetic, androgynous streetwear, bare neck`,
+
+    notes: `髪型・髪の長さは可変です。
+衣装やシチュエーションに合わせて、自由にアレンジしていただいて構いません。`
+  },
+
+  {
+    name: "鵺",
+    roman: "NUE",
+    image: "nue.png",
+
+    appearance: `(deep dark grayish brown skin:1.5), (dark desaturated brown complexion:1.4), cool undertones, consistent dark brown skin on face, neck and hands,
+androgynous appearance, slender build, long limbs,
+(short chin-length black bob:1.2), (thick blunt bangs:1.3), (two long thin braids reaching the chest:1.4), one braid on each side of the face, subtle dark ultramarine blue hair streaks,
+heavy-lidded eyes, half-closed eyes, deep ultramarine blue irises, vertical slit pupils, one small black beauty mark directly below each eye,
+thin lips, subtle mysterious smirk, slightly raised mouth corners,
+long slender fingers, sharp pointed black fingernails`,
+
+    outfit: `classical gothic menswear, black high-collar shirt, fitted black waistcoat, tailored black Victorian long coat, dark ultramarine blue coat lining, slim black tailored trousers, black knee-high lace-up boots`,
+
+    notes: `暗い灰褐色の肌、両目の下のほくろ、縦長の瞳孔が特徴です。`
+  },
+
+  {
+    name: "チエリ",
+    roman: "CHIERI",
+    image: "chieri.png",
+
+    appearance: `1girl, solo, fresh facial features, smooth clear skin, balanced build,
+
+waist-length hair, long flowing hair, loose fluffy hair, soft airy volume, gentle waves, double buns, odango hairstyle, asymmetrical bangs, uneven fringe, partially exposed forehead, hime sidelocks, blunt cheek-length sidelocks framing the face, blonde hair, gradient hair, blue hair tips, smooth gradient from blonde roots to blue tips,
+
+large round eyes, big round irises, blue eyes, glossy eyes, clear eye highlights, worried eyebrows, natural delicate eyelashes, finely separated upper and lower eyelashes, natural lash spacing and flow, neither too long nor too thick, carefully drawn lower lashes, elegant eye details, light freckles scattered across the nose and cheeks`,
+
+    outfit: `1960s space age fashion, retro futuristic fashion, retro pop fashion, loose knee-length A-line dress, mint green and vanilla cream color blocking, geometric curved patterns, oversized white rounded collar, elbow-length bell sleeves, large round decorative buttons, opaque white tights, white knee-high go-go boots, rounded toe boots, chunky cherry red plastic earrings, thick colorful plastic bangles, red spherical hair accessories, cream soda color palette`,
+
+    notes: `金髪から青へのグラデーション。
+鼻と頬のそばかすがチャームポイント。`
+  }
+
+];
+
+// ========================================
+// 共通礼装
+// ========================================
+
+const commonOutfit = `(modest ceremonial formalwear:1.5), (fully clothed:1.5), (high-neck clothing:1.4), (fully covered chest and shoulders:1.5), (long sleeves:1.3), opaque garments, dignified and elegant attire,
+
+bespoke ceremonial attire inspired by ceremonial court fashion and sacred ritual vestments, sophisticated avant-garde tailoring,
+
+a ceremonial fashion collection inspired by the abyssal ocean, cosmic silence, submerged starlight, and drifting sediment,
+
+solemn, sacred, enigmatic, otherworldly, understated gothic elegance, quiet beauty,
+
+jet black, midnight blue, deep indigo, ash gray, luminous silver and pearl white,
+
+luxurious opaque satin, silk brocade, intricate silver embroidery, iridescent water-like reflections, delicate shimmering particles, sculptural silver ornaments resembling liquid metal,
+
+floating translucent outer capes, ethereal decorative fabric ribbons, flowing external fabric layers resembling underwater currents,
+
+refined layered construction, elaborate ceremonial ornamentation, elegant silhouette,
+
+unique randomized outfit design, individually tailored to the character, no fixed garment combination, cohesive ceremonial fashion collection`;
+
+// ========================================
+// 表示処理
+// ========================================
+
 const viewer = document.getElementById("viewer");
 const largeImage = document.getElementById("large-image");
+const viewerTitle = document.getElementById("viewer-title");
 
-document.querySelectorAll(".frame").forEach(frame => {
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+
+  return node;
+}
+
+function createFrame(character) {
+
+  const frame = element("button", "frame");
+  frame.type = "button";
+
+  frame.setAttribute(
+    "aria-label",
+    character.name + "の画像を拡大"
+  );
+
+  const inner = element("div", "frame-inner");
+  const img = element("img");
+
+  img.src = character.image;
+  img.alt = character.name + " — 共通礼装";
+  img.loading = "lazy";
+
+  inner.append(img);
+  frame.append(inner);
+
   frame.addEventListener("click", () => {
-    const img = frame.querySelector("img");
-    largeImage.src = img.src;
+
+    largeImage.src = character.image;
     largeImage.alt = img.alt;
+    viewerTitle.textContent = character.name;
+
     viewer.showModal();
+
   });
+
+  return frame;
+}
+
+function createPrompt(label, content) {
+
+  const section = element("div", "prompt-section");
+
+  const heading = element(
+    "div",
+    "section-label",
+    label
+  );
+
+  const textarea = element("textarea", "prompt-box");
+
+  textarea.value = content;
+  textarea.readOnly = true;
+  textarea.spellcheck = false;
+  textarea.setAttribute("aria-label", label);
+
+  const button = element(
+    "button",
+    "copy-button",
+    "コピー"
+  );
+
+  button.type = "button";
+
+  let resetTimer;
+
+  button.addEventListener("click", async () => {
+
+    let success = false;
+
+    try {
+
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(content);
+        success = true;
+      }
+
+    } catch (error) {
+      success = false;
+    }
+
+    if (!success) {
+
+      try {
+        textarea.focus();
+        textarea.select();
+        textarea.setSelectionRange(0, content.length);
+
+        success = document.execCommand("copy");
+      } catch (error) {
+        success = false;
+      }
+
+    }
+
+    button.textContent = success
+      ? "コピーしました ✓"
+      : "テキストを選択してコピーしてください";
+
+    clearTimeout(resetTimer);
+
+    resetTimer = setTimeout(() => {
+      button.textContent = "コピー";
+    }, 2500);
+
+  });
+
+  section.append(heading, textarea, button);
+
+  return section;
+}
+
+const container = document.getElementById("entities");
+const collectionImages = document.getElementById("collection-images");
+
+entities.forEach((character, index) => {
+
+  const article = element("article", "entity");
+
+  article.append(
+    element(
+      "div",
+      "entity-number",
+      "ENTITY — " + String(index + 1).padStart(2, "0")
+    ),
+    createFrame(character),
+    element("h2", "entity-name", character.name),
+    element("div", "roman", character.roman),
+    element(
+      "div",
+      "costume-label",
+      "ROOM 404 — 共通礼装"
+    )
+  );
+
+  const details = element("details");
+
+  details.append(
+    element("summary", "", "生成資料をひらく")
+  );
+
+  const content = element("div", "detail-content");
+
+  content.append(
+    createPrompt(
+      "APPEARANCE — 容姿",
+      character.appearance
+    ),
+    createPrompt(
+      "WARDROBE — 基本衣装",
+      character.outfit
+    )
+  );
+
+  if (character.notes) {
+
+    const notes = element("div", "notes");
+
+    notes.append(
+      element("div", "section-label", "NOTES — 補足"),
+      element("p", "", character.notes)
+    );
+
+    content.append(notes);
+
+  }
+
+  details.append(content);
+  article.append(details);
+  container.append(article);
+
+  // 共通衣装欄にも画像を表示
+
+  const collectionItem = element(
+    "div",
+    "collection-image"
+  );
+
+  collectionItem.append(
+    createFrame(character),
+    element("div", "roman", character.roman)
+  );
+
+  collectionImages.append(collectionItem);
+
 });
+
+document.getElementById("common-prompt").append(
+  createPrompt(
+    "PROMPT — 共通礼装",
+    commonOutfit
+  )
+);
 
 document.querySelector(".close")
   .addEventListener("click", () => viewer.close());
@@ -503,29 +877,13 @@ viewer.addEventListener("click", event => {
   if (event.target === viewer) viewer.close();
 });
 
-document.querySelectorAll(".copy").forEach(button => {
-  const area = button.parentElement.querySelector("textarea");
-
-  button.disabled = !area.value.trim();
-
-  button.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(area.value);
-      button.textContent = "コピーしました";
-    } catch {
-      area.focus();
-      area.select();
-      button.textContent = "選択した文章をコピーしてね";
-    }
-
-    setTimeout(() => {
-      button.textContent = "プロンプトをコピー";
-    }, 2000);
-  });
-});
+// ========================================
+// 漂う粒子
+// ========================================
 
 const canvas = document.getElementById("particles");
 const ctx = canvas.getContext("2d");
+
 const reduced = matchMedia(
   "(prefers-reduced-motion: reduce)"
 ).matches;
@@ -533,6 +891,7 @@ const reduced = matchMedia(
 let w, h, particles;
 
 function resize() {
+
   const dpr = Math.min(devicePixelRatio || 1, 2);
 
   w = innerWidth;
@@ -554,14 +913,19 @@ function resize() {
       phase: Math.random() * Math.PI * 2
     })
   );
+
 }
 
 function animate(time = 0) {
+
   ctx.clearRect(0, 0, w, h);
 
   particles.forEach(p => {
+
     if (!reduced) {
+
       p.y += p.speed;
+
       p.x += Math.sin(
         time * .0005 + p.phase
       ) * .12;
@@ -570,27 +934,36 @@ function animate(time = 0) {
         p.y = -5;
         p.x = Math.random() * w;
       }
+
     }
 
     ctx.beginPath();
     ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+
     ctx.fillStyle =
       `rgba(205,225,245,${p.alpha})`;
+
     ctx.fill();
+
   });
 
   if (!reduced) requestAnimationFrame(animate);
+
 }
 
-resize();
-animate();
+if (ctx) {
 
-addEventListener("resize", () => {
   resize();
-  if (reduced) animate();
-});
+  animate();
+
+  addEventListener("resize", () => {
+    resize();
+    if (reduced) animate();
+  });
+
+}
+
 </script>
 
 </body>
 </html>
-
