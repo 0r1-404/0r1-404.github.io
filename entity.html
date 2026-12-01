@@ -56,24 +56,24 @@ main {
   z-index: 3;
   max-width: 1100px;
   margin: auto;
-  padding: 55px 25px 25px;
-  animation: appear 2s ease both;
+  padding: 65px 25px 25px;
 }
 
-@keyframes appear {
+header {
+  text-align: center;
+  margin-bottom: 85px;
+  animation: arrival 2.5s ease both;
+}
+
+@keyframes arrival {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-header {
-  text-align: center;
-  margin-bottom: 60px;
 }
 
 .room-number {
@@ -87,7 +87,7 @@ h1 {
   font-weight: normal;
   letter-spacing: .3em;
   padding-left: .3em;
-  margin: 20px 0;
+  margin: 25px 0;
 }
 
 .line {
@@ -99,16 +99,61 @@ h1 {
 
 .welcome {
   font-size: 14px;
-  line-height: 2.4;
+  line-height: 2.5;
   letter-spacing: .1em;
   color: #b9c8d6;
 }
 
+.scroll-guide {
+  margin-top: 35px;
+  color: #8299ad;
+  font-size: 9px;
+  letter-spacing: .35em;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  margin: 15px auto 0;
+  background: linear-gradient(
+    #a5b7c688,
+    transparent
+  );
+}
+
+/* 浮かび上がる演出 */
+
+.reveal-enabled .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  filter: blur(5px);
+  transition:
+    opacity 1.8s ease,
+    transform 1.8s ease,
+    filter 1.8s ease;
+}
+
+.reveal-enabled .reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+.reveal-enabled .entity.visible .identity {
+  animation: arrival 1.5s .35s both;
+}
+
+.reveal-enabled .entity.visible details {
+  animation: arrival 1.5s .65s both;
+}
+
+/* 個人展示 */
+
 .entities {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 55px;
-  max-width: 460px;
+  gap: 100px;
+  max-width: 420px;
   margin: auto;
   align-items: start;
 }
@@ -120,9 +165,9 @@ h1 {
 
 .entity-number {
   font-size: 10px;
-  letter-spacing: .3em;
+  letter-spacing: .35em;
   color: #8299ad;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
 .frame {
@@ -130,6 +175,7 @@ h1 {
   width: 100%;
   padding: 5px;
   border: 1px solid #a5b7c6;
+  border-radius: 0;
   background: linear-gradient(
     135deg,
     #566572,
@@ -137,14 +183,14 @@ h1 {
     #344653 70%,
     #8295a3
   );
-  box-shadow: 0 4px 20px #0008;
+  box-shadow: 0 8px 30px #0009;
   cursor: zoom-in;
 }
 
 .frame-inner {
-  padding: 3px;
+  padding: 12px;
   border: 1px solid #a5b7c677;
-  background: #030810;
+  background: #c8cbd0;
 }
 
 .frame img {
@@ -157,11 +203,15 @@ h1 {
   box-shadow: 0 0 25px #a5d4ed33;
 }
 
+.identity {
+  padding: 8px 0 0;
+}
+
 .entity-name {
-  font-size: 28px;
+  font-size: 30px;
   font-weight: normal;
   letter-spacing: .2em;
-  margin: 25px 0 8px;
+  margin: 25px 0 10px;
 }
 
 .roman {
@@ -172,10 +222,12 @@ h1 {
 
 .costume-label {
   font-size: 10px;
-  letter-spacing: .15em;
+  letter-spacing: .2em;
   color: #8299ad;
-  margin: 15px 0 25px;
+  margin: 15px 0 28px;
 }
+
+/* 生成資料 */
 
 details {
   border: 1px solid #829aaf55;
@@ -184,7 +236,7 @@ details {
 }
 
 summary {
-  padding: 16px 10px;
+  padding: 17px 10px;
   cursor: pointer;
   list-style: none;
   font-size: 13px;
@@ -244,7 +296,7 @@ details[open] summary::after {
 .copy-button {
   display: block;
   width: 100%;
-  padding: 12px 8px;
+  padding: 13px 8px;
   margin-top: 10px;
   border: 1px solid #829aaf66;
   border-radius: 0;
@@ -281,65 +333,69 @@ summary:focus-visible,
   white-space: pre-wrap;
 }
 
+/* 特別展示への境界 */
+
+.depth-divider {
+  text-align: center;
+  margin: 95px auto 70px;
+}
+
+.depth-divider span {
+  display: block;
+  font-size: 9px;
+  color: #8299ad;
+  letter-spacing: .35em;
+  margin: 20px 0;
+}
+
+.depth-line {
+  width: 1px;
+  height: 65px;
+  margin: auto;
+  background: linear-gradient(
+    transparent,
+    #a5b7c677,
+    transparent
+  );
+}
+
 /* 共通衣装 */
 
 .wardrobe {
   max-width: 850px;
-  margin: 85px auto 0;
-  padding-top: 45px;
-  border-top: 1px solid #829aaf55;
+  margin: auto;
 }
 
 .wardrobe-header {
   text-align: center;
-  margin-bottom: 35px;
+  margin-bottom: 45px;
 }
 
 .wardrobe-heading {
-  font-size: 27px;
+  font-size: 29px;
   font-weight: normal;
   letter-spacing: .2em;
-  margin: 20px 0;
+  margin: 22px 0;
 }
 
 .collection {
-  padding: 20px 15px;
-  border: 1px solid #829aaf55;
-  background: #050e1888;
-}
-
-.collection-images {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  align-items: start;
-}
-
-.collection-image {
-  min-width: 0;
-  text-align: center;
-}
-
-.collection-image .frame {
-  padding: 3px;
-}
-
-.collection-image .frame-inner {
-  padding: 2px;
-}
-
-.collection-image .roman {
-  font-size: 9px;
-  letter-spacing: .15em;
-  margin-top: 10px;
+  padding: 25px 12px;
+  border-top: 1px solid #829aaf66;
+  border-bottom: 1px solid #829aaf66;
+  background: linear-gradient(
+    180deg,
+    #07121c99,
+    #020810bb,
+    #07121c55
+  );
 }
 
 .collection-number {
   text-align: center;
   font-size: 10px;
-  letter-spacing: .3em;
+  letter-spacing: .35em;
   color: #8299ad;
-  margin-top: 30px;
+  margin: 5px 0 20px;
 }
 
 .collection-title {
@@ -357,13 +413,59 @@ summary:focus-visible,
   line-height: 2.5;
   letter-spacing: .1em;
   color: #b1c2d1;
+  margin-bottom: 35px;
+}
+
+/* 三連画風の礼装展示 */
+
+.collection-images {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  align-items: center;
+  margin: 25px 0 35px;
+}
+
+.collection-image {
+  min-width: 0;
+  text-align: center;
+}
+
+.collection-image .frame {
+  padding: 1px;
+  background: #a5b7c677;
+  border-color: #a5b7c655;
+  box-shadow: 0 0 20px #759fc422;
+}
+
+.collection-image .frame-inner {
+  padding: 0;
+  border: none;
+  background: #030810;
+}
+
+.collection-image img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  object-position: center;
+}
+
+.collection-image:nth-child(2) {
+  transform: translateY(-10px);
+}
+
+.collection-image .roman {
+  font-size: 9px;
+  letter-spacing: .15em;
+  margin-top: 12px;
 }
 
 .palette {
   display: flex;
   justify-content: center;
-  gap: 8px;
-  margin: 25px 0 35px;
+  gap: 9px;
+  margin: 25px 0 15px;
 }
 
 .palette span {
@@ -373,14 +475,30 @@ summary:focus-visible,
   border: 1px solid #8299ad77;
 }
 
+.palette-caption {
+  font-size: 9px;
+  color: #8299ad;
+  text-align: center;
+  letter-spacing: .2em;
+  line-height: 2;
+  margin-bottom: 35px;
+}
+
 .collection .prompt-box {
   min-height: 230px;
 }
 
+.collection-materials {
+  max-width: 650px;
+  margin: auto;
+}
+
+/* フッター */
+
 .return {
   display: block;
   width: fit-content;
-  margin: 55px auto 35px;
+  margin: 75px auto 40px;
   color: #b2c4d3;
   text-decoration: none;
   font-size: 13px;
@@ -419,7 +537,7 @@ footer {
   color: #7d91a4;
 }
 
-/* 画像の拡大表示 */
+/* 画像の拡大 */
 
 dialog {
   border: none;
@@ -461,23 +579,45 @@ dialog img {
   cursor: pointer;
 }
 
+/* PC版 */
+
 @media (min-width: 850px) {
   main {
-    padding-top: 75px;
+    padding-top: 85px;
+  }
+
+  header {
+    margin-bottom: 110px;
   }
 
   .entities {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     max-width: none;
-    gap: 30px;
+    gap: 35px;
+  }
+
+  .reveal-enabled .entity:nth-child(2) {
+    transition-delay: .25s;
+  }
+
+  .reveal-enabled .entity:nth-child(3) {
+    transition-delay: .5s;
   }
 
   .collection {
-    padding: 30px;
+    padding: 40px 30px;
   }
 
   .collection-images {
-    gap: 20px;
+    gap: 12px;
+  }
+
+  .collection-image:nth-child(2) {
+    transform: translateY(-18px);
+  }
+
+  .depth-divider {
+    margin-top: 130px;
   }
 }
 
@@ -485,6 +625,12 @@ dialog img {
   *, *::before, *::after {
     animation: none !important;
     transition: none !important;
+  }
+
+  .reveal-enabled .reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
   }
 }
 </style>
@@ -506,14 +652,23 @@ dialog img {
     かたちをもった、<br>
     わたしのかげ。
   </p>
+
+  <div class="scroll-guide">DESCEND</div>
+  <div class="scroll-line"></div>
 </header>
 
 <div class="entities" id="entities"></div>
 
+<div class="depth-divider reveal">
+  <div class="depth-line"></div>
+  <span>DEEPER</span>
+  <div class="depth-line"></div>
+</div>
+
 <section class="wardrobe">
 
-  <div class="wardrobe-header">
-    <div class="room-number">ROOM 404 — WARDROBE</div>
+  <div class="wardrobe-header reveal">
+    <div class="room-number">SPECIAL EXHIBITION</div>
     <h2 class="wardrobe-heading">共通衣装</h2>
     <div class="line"></div>
     <p class="welcome">
@@ -522,9 +677,7 @@ dialog img {
     </p>
   </div>
 
-  <article class="collection">
-
-    <div class="collection-images" id="collection-images"></div>
+  <article class="collection reveal">
 
     <div class="collection-number">
       COLLECTION — 001
@@ -539,6 +692,8 @@ dialog img {
       おなじしじまを、まとって。
     </p>
 
+    <div class="collection-images" id="collection-images"></div>
+
     <div class="palette" aria-label="共通礼装のカラーパレット">
       <span style="background:#08090d"></span>
       <span style="background:#101c36"></span>
@@ -548,12 +703,29 @@ dialog img {
       <span style="background:#eeeef0"></span>
     </div>
 
-    <div id="common-prompt"></div>
+    <div class="palette-caption">
+      ABYSSAL OCEAN<br>
+      COSMIC SILENCE
+    </div>
 
-    <div class="notes">
-      <div class="section-label">NOTES — 補足</div>
-      <p>衣装のデザインは固定していません。
+    <div class="collection-materials">
+
+      <details>
+        <summary>生成資料をひらく</summary>
+
+        <div class="detail-content">
+
+          <div id="common-prompt"></div>
+
+          <div class="notes">
+            <div class="section-label">NOTES — 補足</div>
+            <p>衣装のデザインは固定していません。
 それぞれの容姿に合わせて、自由に仕立てていただけます。</p>
+          </div>
+
+        </div>
+      </details>
+
     </div>
 
   </article>
@@ -569,7 +741,7 @@ dialog img {
 
   <div class="links">
     <a href="https://x.com/s4kr_ame?s=11" target="_blank" rel="noopener noreferrer">X</a>
-    <a href="https://zeta-ai.io/@s4kr_ame?share_id=nsqlxe5ti" target="_blank" rel="noopener noreferrer">ZETA</a>
+    <a href="https://zeta-ai.io/@s4kr_ame?share_id=nsqlxe5ti" target="_blank" rel="noopener noreferrer">zeta</a>
     <a href="https://www.tiktok.com/@0r1_404?_r=1&amp;_t=ZS-9BrcAhFal5V" target="_blank" rel="noopener noreferrer">TikTok</a>
   </div>
 
@@ -597,7 +769,8 @@ const entities = [
   {
     name: "スイ",
     roman: "SUI",
-    image: "sui.png",
+    image: "sui-main.png",
+    ceremonial: "sui.png",
 
     appearance: `solo adult man, androgynous appearance, slender silhouette, very pale porcelain skin, cool gray eyes, half-lidded eyes, calm detached expression, muted steel-blue hair, jellyfish haircut, rounded layered upper hair, long wispy lower layers past shoulders, soft uneven bangs, long face-framing strands, slightly messy airy hair, multiple silver ear piercings, small silver hoop earrings, silver helix piercings, silver ear cuffs`,
 
@@ -610,7 +783,8 @@ const entities = [
   {
     name: "鵺",
     roman: "NUE",
-    image: "nue.png",
+    image: "nue-main.png",
+    ceremonial: "nue.png",
 
     appearance: `(deep dark grayish brown skin:1.5), (dark desaturated brown complexion:1.4), cool undertones, consistent dark brown skin on face, neck and hands,
 androgynous appearance, slender build, long limbs,
@@ -627,7 +801,8 @@ long slender fingers, sharp pointed black fingernails`,
   {
     name: "チエリ",
     roman: "CHIERI",
-    image: "chieri.png",
+    image: "chieri-main.png",
+    ceremonial: "chieri.png",
 
     appearance: `1girl, solo, fresh facial features, smooth clear skin, balanced build,
 
@@ -637,8 +812,8 @@ large round eyes, big round irises, blue eyes, glossy eyes, clear eye highlights
 
     outfit: `1960s space age fashion, retro futuristic fashion, retro pop fashion, loose knee-length A-line dress, mint green and vanilla cream color blocking, geometric curved patterns, oversized white rounded collar, elbow-length bell sleeves, large round decorative buttons, opaque white tights, white knee-high go-go boots, rounded toe boots, chunky cherry red plastic earrings, thick colorful plastic bangles, red spherical hair accessories, cream soda color palette`,
 
-    notes: `金髪から青髪へのグラデーション。
-鼻と頬のそばかすがチャームポイントです。`
+    notes: `金髪から青へのグラデーション。
+鼻と頬のそばかすがチャームポイント。`
   }
 
 ];
@@ -682,21 +857,28 @@ function element(tag, className, text) {
   return node;
 }
 
-function createFrame(character) {
+function createFrame(character, ceremonial = false) {
 
   const frame = element("button", "frame");
   frame.type = "button";
 
+  const imageSource = ceremonial
+    ? character.ceremonial
+    : character.image;
+
+  const imageLabel = character.name +
+    (ceremonial ? " — 共通礼装" : " — 基本衣装");
+
   frame.setAttribute(
     "aria-label",
-    character.name + "の画像を拡大"
+    imageLabel + "の画像を拡大"
   );
 
   const inner = element("div", "frame-inner");
   const img = element("img");
 
-  img.src = character.image;
-  img.alt = character.name + " — 共通礼装";
+  img.src = imageSource;
+  img.alt = imageLabel;
   img.loading = "lazy";
 
   inner.append(img);
@@ -704,9 +886,9 @@ function createFrame(character) {
 
   frame.addEventListener("click", () => {
 
-    largeImage.src = character.image;
-    largeImage.alt = img.alt;
-    viewerTitle.textContent = character.name;
+    largeImage.src = imageSource;
+    largeImage.alt = imageLabel;
+    viewerTitle.textContent = imageLabel;
 
     viewer.showModal();
 
@@ -739,6 +921,7 @@ function createPrompt(label, content) {
   );
 
   button.type = "button";
+  button.setAttribute("aria-live", "polite");
 
   let resetTimer;
 
@@ -793,7 +976,7 @@ const collectionImages = document.getElementById("collection-images");
 
 entities.forEach((character, index) => {
 
-  const article = element("article", "entity");
+  const article = element("article", "entity reveal");
 
   article.append(
     element(
@@ -801,15 +984,22 @@ entities.forEach((character, index) => {
       "entity-number",
       "ENTITY — " + String(index + 1).padStart(2, "0")
     ),
-    createFrame(character),
+    createFrame(character)
+  );
+
+  const identity = element("div", "identity");
+
+  identity.append(
     element("h2", "entity-name", character.name),
     element("div", "roman", character.roman),
     element(
       "div",
       "costume-label",
-      "ROOM 404 — 共通礼装"
+      "ORIGINAL WARDROBE"
     )
   );
+
+  article.append(identity);
 
   const details = element("details");
 
@@ -847,7 +1037,7 @@ entities.forEach((character, index) => {
   article.append(details);
   container.append(article);
 
-  // 共通衣装欄にも画像を表示
+  // 共通礼装は別の画像を使用
 
   const collectionItem = element(
     "div",
@@ -855,7 +1045,7 @@ entities.forEach((character, index) => {
   );
 
   collectionItem.append(
-    createFrame(character),
+    createFrame(character, true),
     element("div", "roman", character.roman)
   );
 
@@ -878,15 +1068,51 @@ viewer.addEventListener("click", event => {
 });
 
 // ========================================
+// スクロールに合わせた出現演出
+// ========================================
+
+const reduced = matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
+
+if ("IntersectionObserver" in window && !reduced) {
+
+  const observer = new IntersectionObserver(
+    entries => {
+
+      entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+          entry.target.classList.add("visible");
+
+          observer.unobserve(entry.target);
+
+        }
+
+      });
+
+    },
+    {
+      threshold: 0,
+      rootMargin: "0px 0px -40px 0px"
+    }
+  );
+
+  document.body.classList.add("reveal-enabled");
+
+  document.querySelectorAll(".reveal").forEach(node => {
+    observer.observe(node);
+  });
+
+}
+
+// ========================================
 // 漂う粒子
 // ========================================
 
 const canvas = document.getElementById("particles");
 const ctx = canvas.getContext("2d");
-
-const reduced = matchMedia(
-  "(prefers-reduced-motion: reduce)"
-).matches;
 
 let w, h, particles;
 
