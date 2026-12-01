@@ -4,10 +4,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#030810">
-<title>堆積記録 — 沈澱室</title>
+<title>堆積記録 — 404号室</title>
 
 <style>
+
 @font-face {
   font-family: Nijimi;
   src: url("nijimi.otf") format("opentype");
@@ -18,28 +18,29 @@
   box-sizing: border-box;
 }
 
-html, body {
+body {
   margin: 0;
-  min-height: 100%;
   background: #030810;
   color: #dce5ee;
   font-family: Nijimi, "Yu Mincho", serif;
+  -webkit-text-size-adjust: 100%;
 }
 
-.background {
+body::before {
+  content: "";
   position: fixed;
   inset: 0;
-  background: url("内部用.png") center / cover no-repeat;
-  z-index: 0;
+  background:
+    linear-gradient(rgba(3,8,16,.35),rgba(3,8,16,.65)),
+    url("内部用.png") center / cover no-repeat;
+  z-index: -3;
 }
 
 #particles {
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
   pointer-events: none;
-  z-index: 1;
+  z-index: -2;
 }
 
 .grain {
@@ -47,373 +48,668 @@ html, body {
   inset: 0;
   pointer-events: none;
   opacity: .08;
-  z-index: 2;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 10;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
 main {
-  position: relative;
-  z-index: 3;
-  max-width: 700px;
+  max-width: 760px;
   margin: auto;
-  padding: 55px 25px 25px;
-  animation: appear 2s ease both;
+  padding: 65px 25px 25px;
 }
 
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
+/* ページの見出し */
 
 header {
   text-align: center;
-  margin-bottom: 65px;
+  padding-bottom: 55px;
 }
 
-.room-number {
+.eyebrow {
+  font-family: Georgia, serif;
   font-size: 10px;
-  letter-spacing: .4em;
-  color: #9cabbc;
+  letter-spacing: .3em;
+  color: #92a8bc;
 }
 
 h1 {
-  font-size: 34px;
+  font-size: 38px;
   font-weight: normal;
-  letter-spacing: .25em;
-  padding-left: .25em;
-  margin: 20px 0;
+  letter-spacing: .18em;
+  margin: 25px 0 18px;
 }
 
-.line {
-  width: 45px;
-  height: 1px;
-  background: #9eb3c577;
-  margin: 25px auto;
-}
-
-.welcome {
-  font-size: 14px;
+.subtitle {
+  font-size: 13px;
   line-height: 2.4;
-  letter-spacing: .1em;
-  color: #b9c8d6;
+  letter-spacing: .12em;
+  color: #aebfcd;
+}
+
+.vertical-line {
+  width: 1px;
+  height: 55px;
+  background: linear-gradient(
+    transparent,
+    #8299ad,
+    transparent
+  );
+  margin: 30px auto 0;
+}
+
+.collection-heading {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.collection-heading .subtitle {
+  margin-top: 20px;
+}
+
+/* 地層のタイムライン */
+
+.timeline {
+  position: relative;
+  margin: 0 5px;
+  padding-left: 27px;
+  border-left: 1px solid #8299ad65;
 }
 
 .record {
   position: relative;
-  margin-bottom: 35px;
-  padding: 25px 20px 30px;
-  border: 1px solid #829aaf44;
-  background: #050e1888;
+  padding-bottom: 65px;
 }
 
 .record::before {
   content: "";
   position: absolute;
-  top: -3px;
-  left: -3px;
-  width: 12px;
-  height: 12px;
-  border-top: 1px solid #9eb3c5;
-  border-left: 1px solid #9eb3c5;
-}
-
-.record::after {
-  content: "";
-  position: absolute;
-  bottom: -3px;
-  right: -3px;
-  width: 12px;
-  height: 12px;
-  border-bottom: 1px solid #9eb3c5;
-  border-right: 1px solid #9eb3c5;
-}
-
-.record-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  padding-bottom: 15px;
-  border-bottom: 1px solid #829aaf44;
-}
-
-.date {
-  font-size: 12px;
-  letter-spacing: .15em;
-  color: #b1c2d1;
+  left: -31px;
+  top: 3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #b4c8d8;
+  box-shadow:
+    0 0 8px #a8c5dd80,
+    0 0 18px #a8c5dd40;
 }
 
 .record-number {
+  font-family: Georgia, serif;
   font-size: 10px;
-  letter-spacing: .15em;
+  letter-spacing: .2em;
   color: #8299ad;
 }
 
-h2 {
-  font-size: 20px;
+.record-date {
+  font-family: Georgia, serif;
+  font-size: 12px;
+  letter-spacing: .16em;
+  color: #aebfcd;
+  margin-top: 15px;
+}
+
+.record-title {
+  font-size: 24px;
   font-weight: normal;
+  letter-spacing: .08em;
   line-height: 1.8;
-  letter-spacing: .1em;
-  margin: 25px 0 15px;
+  margin: 18px 0;
 }
 
 .record-text {
-  white-space: pre-wrap;
   font-size: 13px;
   line-height: 2.5;
-  letter-spacing: .08em;
-  color: #b9c8d6;
-  margin: 0;
+  letter-spacing: .04em;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  margin: 0 0 25px;
 }
 
-.end-note {
-  text-align: center;
-  font-size: 11px;
-  line-height: 2.5;
-  letter-spacing: .2em;
+/* 更新内容の記録 */
+
+.update-box {
+  border: 1px solid #8299ad50;
+  background: #07111b65;
+  padding: 18px;
+}
+
+.update-heading {
+  font-family: Georgia, serif;
+  font-size: 9px;
+  letter-spacing: .25em;
   color: #8299ad;
-  margin: 65px 0;
+  margin-bottom: 15px;
 }
 
-.return {
+.update-item {
   display: block;
-  width: fit-content;
-  margin: 55px auto 35px;
-  color: #b2c4d3;
-  text-decoration: none;
-  font-size: 13px;
-  letter-spacing: .2em;
+  font-size: 12px;
+  line-height: 2.1;
+  color: #b8c8d5;
+  padding: 8px 0;
+  overflow-wrap: anywhere;
 }
+
+.update-item + .update-item {
+  border-top: 1px solid #8299ad20;
+}
+
+a.update-item:hover {
+  color: #ffffff;
+}
+
+/* 最初の地層 */
+
+.origin {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.origin-line {
+  width: 1px;
+  height: 45px;
+  margin: 0 auto 25px;
+  background: linear-gradient(
+    #8299ad80,
+    transparent
+  );
+}
+
+/* 浮上演出 */
+
+.reveal-enabled .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  filter: blur(5px);
+  transition:
+    opacity 1.6s ease,
+    transform 1.6s ease,
+    filter 1.6s ease;
+}
+
+.reveal-enabled .reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* フッター */
 
 footer {
-  border-top: 1px solid #8197aa44;
-  padding: 25px 0 15px;
   text-align: center;
+  margin-top: 85px;
+  padding: 35px 0;
+  border-top: 1px solid #8299ad40;
 }
 
-.links-title {
-  color: #8196a9;
-  font-size: 10px;
-  letter-spacing: .3em;
+.room-link {
+  display: inline-block;
+  font-size: 13px;
+  margin-bottom: 35px;
+  color: #b8c8d5;
 }
 
 .links {
   display: flex;
   justify-content: center;
-  gap: 25px;
+  gap: 30px;
   margin: 20px 0 30px;
-}
-
-.links a {
-  color: #b1c2d1;
   font-size: 12px;
-  text-decoration: none;
-  letter-spacing: .1em;
 }
 
 .copyright {
   font-size: 10px;
-  letter-spacing: .3em;
-  color: #7d91a4;
+  color: #71879b;
+  letter-spacing: .2em;
 }
 
-@media (min-width: 768px) {
-  main {
-    padding-top: 75px;
+/* PC表示 */
+
+@media(min-width:850px) {
+
+  .timeline {
+    margin: 0 35px;
+    padding-left: 45px;
+  }
+
+  .record::before {
+    left: -49px;
   }
 
   .record {
-    padding: 30px 35px 35px;
+    padding-bottom: 85px;
+  }
+
+  .record-title {
+    font-size: 28px;
+  }
+
+  .record-text {
+    font-size: 15px;
+  }
+
+  .update-box {
+    padding: 25px;
+  }
+
+  .update-item {
+    font-size: 13px;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
+@media(prefers-reduced-motion:reduce) {
+  .reveal-enabled .reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
   }
 }
+
 </style>
 </head>
 
 <body>
 
-<div class="background"></div>
-<canvas id="particles" aria-hidden="true"></canvas>
+<canvas id="particles"></canvas>
 <div class="grain"></div>
 
 <main>
 
 <header>
-  <div class="room-number">ROOM 404 — 04</div>
+  <div class="eyebrow">ROOM 404 — 04</div>
+
   <h1>堆積記録</h1>
-  <div class="line"></div>
-  <p class="welcome">
+
+  <p class="subtitle">
     ふわりふわり、<br>
     ゆめがしずむ。
   </p>
+
+  <div class="vertical-line"></div>
 </header>
 
-<div id="records"></div>
+<section class="collection-heading">
 
-<p class="end-note">
-  すべては、ここから。
-</p>
+  <div class="eyebrow">
+    LOG — SEDIMENT RECORDS
+  </div>
 
-<a class="return" href="room.html">
-  ← 沈澱室へ戻る
-</a>
+  <p class="subtitle">
+    ここにあった、<br>
+    じかんのかけら。
+  </p>
+
+</section>
+
+<section class="timeline" id="timeline"></section>
+
+<section class="origin reveal">
+
+  <div class="origin-line"></div>
+
+  <div class="eyebrow">
+    THE FIRST SEDIMENT
+  </div>
+
+  <p class="subtitle">
+    すべては、ここから。
+  </p>
+
+</section>
 
 <footer>
-  <div class="links-title">水脈 — LINKS</div>
+
+  <a class="room-link" href="room.html">
+    ← 沈澱室へ戻る
+  </a>
+
+  <div class="eyebrow">水脈 — LINKS</div>
 
   <div class="links">
-    <a href="https://x.com/s4kr_ame?s=11" target="_blank" rel="noopener noreferrer">X</a>
-    <a href="https://zeta-ai.io/@s4kr_ame?share_id=nsqlxe5ti" target="_blank" rel="noopener noreferrer">ZETA</a>
-    <a href="https://www.tiktok.com/@0r1_404?_r=1&amp;_t=ZS-9BrcAhFal5V" target="_blank" rel="noopener noreferrer">TikTok</a>
+
+    <a href="https://x.com/s4kr_ame?s=11"
+       target="_blank" rel="noopener">X</a>
+
+    <a href="https://zeta-ai.io/@s4kr_ame?share_id=nsqlxe5ti"
+       target="_blank" rel="noopener">zeta</a>
+
+    <a href="https://www.tiktok.com/@0r1_404?_r=1&_t=ZS-9BrcAhFal5V"
+       target="_blank" rel="noopener">TikTok</a>
+
   </div>
 
   <div class="copyright">
     澱 — ROOM 404
   </div>
+
 </footer>
 
 </main>
 
 <script>
 
-// ここに新しい記録を追加する
-// 古い記録の下に書き足してください
+// =================================
+// 堆積記録
+// 新しい記録は末尾に追加する
+//
+// id      : 記録番号
+// date    : 更新日
+// title   : 記録のタイトル（省略可）
+// text    : 添える文章（省略可）
+// updates : 更新内容
+//
+// 更新内容にリンクを付ける場合は
+// { text: "更新内容", url: "gallery.html" }
+// の形式で記入する
+// =================================
 
 const records = [
 
   {
+    id: "001",
     date: "2026.12.01",
     title: "沈澱室、開設。",
-    text: "うみのそこに、ちいさなへやを。\nこれから、すこしずつ。\nゆめのかけらをしずめてゆく。"
-  }
+    text: `うみのそこに、ちいさなへやを。
+
+これから、すこしずつ。
+ゆめのかけらをしずめてゆく。`,
+
+    updates: [
+      "404号室 — 沈澱室　開設",
+
+      {
+        text: "01 — 代理　三人の常設展示",
+        url: "entity.html"
+      },
+
+      {
+        text: "共通礼装　第一弾を公開",
+        url: "entity.html"
+      }
+    ]
+  },
+
+  {
+    id: "002",
+    date: "2026.12.02",
+    title: "記憶の居場所。",
+    text: `十三の物語と、十一の残像。
+
+散らばっていた夢のかけらに、
+ようやく居場所ができました。`,
+
+    updates: [
+      {
+        text: "02 — 物語　十三作品を収蔵",
+        url: "stories.html"
+      },
+
+      {
+        text: "03 — 残像　十一作品を収蔵",
+        url: "gallery.html"
+      },
+
+      {
+        text: "04 — 堆積記録　公開",
+        url: "log.html"
+      }
+    ]
+  },
 
 ];
 
-// 記録の表示
+// =================================
+// 基本設定
+// =================================
 
-const container = document.getElementById("records");
+const timeline = document.getElementById("timeline");
 
-function element(tag, className, text) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text !== undefined) node.textContent = text;
-  return node;
+function element(tag,className,text) {
+
+  const el = document.createElement(tag);
+
+  if (className) {
+    el.className = className;
+  }
+
+  if (text !== undefined) {
+    el.textContent = text;
+  }
+
+  return el;
 }
 
-records
-  .map((record, index) => ({
-    ...record,
-    number: index + 1
-  }))
-  .reverse()
-  .forEach(record => {
+// =================================
+// 更新内容の表示
+// =================================
 
-    const article = element("article", "record");
-    const header = element("div", "record-header");
+function makeUpdates(updates) {
 
-    header.append(
-      element("time", "date", record.date),
-      element(
-        "div",
-        "record-number",
-        "記録 — " + String(record.number).padStart(4, "0")
-      )
-    );
+  const box = element("div","update-box");
 
-    article.append(
-      header,
-      element("h2", "", record.title),
-      element("p", "record-text", record.text)
-    );
+  box.append(
+    element("div","update-heading","UPDATE")
+  );
 
-    container.append(article);
+  updates.forEach(update => {
 
+    if (typeof update === "string") {
+
+      box.append(
+        element("div","update-item",update)
+      );
+
+    } else if (update.url) {
+
+      const link = element(
+        "a",
+        "update-item",
+        update.text + " ↗"
+      );
+
+      link.href = update.url;
+
+      box.append(link);
+
+    } else {
+
+      box.append(
+        element("div","update-item",update.text)
+      );
+
+    }
   });
 
-// 漂う粒子
+  return box;
+}
+
+// =================================
+// 記録の表示
+// =================================
+
+function makeRecord(record) {
+
+  const article = element(
+    "article",
+    "record reveal"
+  );
+
+  article.append(
+    element(
+      "div",
+      "record-number",
+      "STRATUM — " + record.id
+    ),
+
+    element(
+      "div",
+      "record-date",
+      record.date
+    )
+  );
+
+  if (record.title) {
+
+    article.append(
+      element(
+        "h2",
+        "record-title",
+        record.title
+      )
+    );
+  }
+
+  if (record.text) {
+
+    article.append(
+      element(
+        "p",
+        "record-text",
+        record.text
+      )
+    );
+  }
+
+  if (record.updates && record.updates.length) {
+
+    article.append(
+      makeUpdates(record.updates)
+    );
+  }
+
+  return article;
+}
+
+// 新しい記録から順番に表示する
+
+[...records].reverse().forEach(record => {
+
+  timeline.append(
+    makeRecord(record)
+  );
+
+});
+
+// =================================
+// 浮上演出
+// =================================
+
+if ("IntersectionObserver" in window) {
+
+  document.body.classList.add(
+    "reveal-enabled"
+  );
+
+  const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+
+        entry.target.classList.add("visible");
+
+        observer.unobserve(entry.target);
+      }
+    });
+
+  },{
+    threshold: 0,
+    rootMargin: "0px 0px -20px 0px"
+  });
+
+  document.querySelectorAll(".reveal")
+    .forEach(el => observer.observe(el));
+
+}
+
+// =================================
+// 海中を漂う粒子
+// =================================
 
 const canvas = document.getElementById("particles");
 const ctx = canvas.getContext("2d");
 
-const reduced = matchMedia(
-  "(prefers-reduced-motion: reduce)"
-).matches;
-
-let w, h, particles;
+let width;
+let height;
+let particles = [];
 
 function resize() {
-  const dpr = Math.min(devicePixelRatio || 1, 2);
 
-  w = innerWidth;
-  h = innerHeight;
+  width = window.innerWidth;
+  height = window.innerHeight;
 
-  canvas.width = w * dpr;
-  canvas.height = h * dpr;
-
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-  particles = Array.from(
-    { length: w < 768 ? 65 : 120 },
-    () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      r: Math.random() * 1.3 + .2,
-      speed: Math.random() * .16 + .04,
-      alpha: Math.random() * .35 + .06,
-      phase: Math.random() * Math.PI * 2
-    })
+  const dpr = Math.min(
+    window.devicePixelRatio || 1,
+    2
   );
+
+  canvas.width = width * dpr;
+  canvas.height = height * dpr;
+
+  canvas.style.width = width + "px";
+  canvas.style.height = height + "px";
+
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+
+  particles = Array.from({
+    length: Math.min(85,Math.floor(width / 6))
+  },() => ({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    r: Math.random() * 1.5 + .3,
+    speed: Math.random() * .22 + .05,
+    opacity: Math.random() * .35 + .08,
+    drift: Math.random() * .3 - .15
+  }));
+
 }
 
-function animate(time = 0) {
-  ctx.clearRect(0, 0, w, h);
+function animate() {
+
+  ctx.clearRect(0,0,width,height);
 
   particles.forEach(p => {
-    if (!reduced) {
-      p.y += p.speed;
-      p.x += Math.sin(
-        time * .0005 + p.phase
-      ) * .12;
 
-      if (p.y > h + 5) {
-        p.y = -5;
-        p.x = Math.random() * w;
-      }
-    }
+    p.y -= p.speed;
+    p.x += p.drift;
+
+    if (p.y < -5) p.y = height + 5;
+    if (p.x < -5) p.x = width + 5;
+    if (p.x > width + 5) p.x = -5;
 
     ctx.beginPath();
-    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.arc(p.x,p.y,p.r,0,Math.PI * 2);
+
     ctx.fillStyle =
-      `rgba(205,225,245,${p.alpha})`;
+      `rgba(180,205,225,${p.opacity})`;
+
     ctx.fill();
+
   });
 
-  if (!reduced) requestAnimationFrame(animate);
+  requestAnimationFrame(animate);
 }
 
-if (ctx) {
-  resize();
+resize();
+
+window.addEventListener("resize",resize);
+
+if (!window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches) {
+
   animate();
 
-  addEventListener("resize", () => {
-    resize();
-    if (reduced) animate();
-  });
 }
+
 </script>
 
 </body>
 </html>
-
