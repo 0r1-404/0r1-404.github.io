@@ -4,8 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#030810">
-<title>残像 — 沈澱室</title>
+<title>残像 — 404号室</title>
 
 <style>
 @font-face {
@@ -18,28 +17,29 @@
   box-sizing: border-box;
 }
 
-html, body {
+body {
   margin: 0;
-  min-height: 100%;
   background: #030810;
   color: #dce5ee;
   font-family: Nijimi, "Yu Mincho", serif;
+  -webkit-text-size-adjust: 100%;
 }
 
-.background {
+body::before {
+  content: "";
   position: fixed;
   inset: 0;
-  background: url("内部用.png") center / cover no-repeat;
-  z-index: 0;
+  background:
+    linear-gradient(rgba(3,8,16,.35),rgba(3,8,16,.65)),
+    url("内部用.png") center / cover no-repeat;
+  z-index: -3;
 }
 
 #particles {
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
   pointer-events: none;
-  z-index: 1;
+  z-index: -2;
 }
 
 .grain {
@@ -47,95 +47,169 @@ html, body {
   inset: 0;
   pointer-events: none;
   opacity: .08;
-  z-index: 2;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 10;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
 }
 
 main {
-  position: relative;
-  z-index: 3;
   max-width: 1200px;
   margin: auto;
-  padding: 55px 25px 25px;
-  animation: appear 2s ease both;
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  padding: 65px 25px 25px;
 }
 
 header {
   text-align: center;
-  margin-bottom: 60px;
+  padding-bottom: 50px;
 }
 
-.room-number {
+.eyebrow {
+  font-family: Georgia, serif;
   font-size: 10px;
-  letter-spacing: .4em;
-  color: #9cabbc;
+  letter-spacing: .3em;
+  color: #92a8bc;
 }
 
 h1 {
   font-size: 38px;
   font-weight: normal;
-  letter-spacing: .3em;
-  padding-left: .3em;
-  margin: 20px 0;
+  letter-spacing: .25em;
+  margin: 25px 0 18px;
 }
 
-.line {
-  width: 45px;
-  height: 1px;
-  background: #9eb3c577;
-  margin: 25px auto;
-}
-
-.welcome {
-  font-size: 14px;
+.subtitle {
+  font-size: 13px;
   line-height: 2.4;
-  letter-spacing: .1em;
-  color: #b9c8d6;
+  letter-spacing: .12em;
+  color: #aebfcd;
 }
+
+.vertical-line {
+  width: 1px;
+  height: 55px;
+  background: linear-gradient(
+    transparent,
+    #8299ad,
+    transparent
+  );
+  margin: 30px auto 0;
+}
+
+/* 展示室の見出し */
+
+.collection-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.collection-heading .subtitle {
+  margin-top: 18px;
+}
+
+/* 人物フィルター */
+
+.filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 30px 0;
+}
+
+.filter {
+  padding: 10px 16px;
+  border: 1px solid #8299ad60;
+  background: #07111b80;
+  font-size: 12px;
+  letter-spacing: .08em;
+  transition:
+    background .4s,
+    border-color .4s,
+    color .4s;
+}
+
+.filter.active {
+  background: #a7bacb25;
+  border-color: #a7bacb;
+  color: #f0f5fa;
+}
+
+.filter:hover {
+  background: #a7bacb25;
+}
+
+.collection-count {
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: 10px;
+  letter-spacing: .2em;
+  color: #92a8bc;
+  padding: 20px 0 35px;
+  border-top: 1px solid #8299ad40;
+}
+
+/* 展示レイアウト */
 
 .gallery {
-  columns: 2;
-  column-gap: 18px;
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-items: start;
+  gap: 18px;
+}
+
+.gallery-column {
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+  min-width: 0;
 }
 
 .artwork {
-  break-inside: avoid;
-  margin: 0 0 28px;
-  display: inline-block;
-  width: 100%;
+  margin: 0;
+  min-width: 0;
 }
+
+/* 銀色の額縁 */
 
 .frame {
   display: block;
   width: 100%;
   padding: 5px;
-  border: 1px solid #a5b7c6;
+  border: 1px solid #a6afb9;
+
   background: linear-gradient(
     135deg,
-    #566572,
-    #192631 30%,
-    #344653 70%,
-    #8295a3
+    #b9c0c8 0%,
+    #535e6a 20%,
+    #8b96a2 45%,
+    #424c57 70%,
+    #a8b1bb 100%
   );
-  box-shadow: 0 4px 20px #0008;
-  cursor: zoom-in;
+
+  box-shadow:
+    0 5px 18px #0009,
+    inset 0 0 0 1px #dce5ee40;
+
+  transition:
+    transform .5s ease,
+    box-shadow .5s ease;
 }
 
 .frame-inner {
+  display: block;
   padding: 3px;
-  border: 1px solid #a5b7c677;
-  background: #030810;
+  background: #111923;
+  border: 1px solid #d3dbe280;
 }
 
 .frame img {
@@ -145,157 +219,189 @@ h1 {
 }
 
 .frame:hover {
-  box-shadow: 0 0 25px #a5d4ed33;
+  transform: translateY(-3px);
+  box-shadow: 0 9px 24px #000b;
 }
 
-.art-title {
-  text-align: center;
-  font-size: 12px;
-  line-height: 1.8;
+/* 作品情報 */
+
+.artwork-info {
+  padding: 13px 1px 0;
+}
+
+.artwork-number {
+  font-family: Georgia, serif;
+  font-size: 9px;
+  letter-spacing: .13em;
+  color: #92a8bc;
+}
+
+.artwork-person {
+  font-size: 11px;
   letter-spacing: .1em;
-  color: #b9c8d6;
-  margin-top: 12px;
+  color: #aebfcd;
+  margin-top: 7px;
 }
 
-.art-caption {
-  text-align: center;
-  font-size: 10px;
-  line-height: 1.8;
-  color: #8299ad;
-  margin-top: 5px;
-}
-
-.placeholder {
-  display: grid;
-  place-content: center;
-  text-align: center;
-  background: #07111cbb;
-  color: #8299ad77;
-  font-size: 10px;
-  letter-spacing: .2em;
-}
-
-.empty-frame {
-  cursor: default;
-  opacity: .65;
-}
-
-.empty-frame:hover {
-  box-shadow: 0 4px 20px #0008;
-}
-
-.end-note {
-  text-align: center;
-  font-size: 12px;
-  line-height: 2.5;
-  letter-spacing: .15em;
-  color: #8299ad;
-  margin: 45px 0;
-}
-
-.return {
-  display: block;
-  width: fit-content;
-  margin: 55px auto 35px;
-  color: #b2c4d3;
-  text-decoration: none;
+.artwork-title {
   font-size: 13px;
-  letter-spacing: .2em;
+  line-height: 1.8;
+  margin-top: 10px;
 }
+
+.artwork-caption {
+  font-size: 11px;
+  color: #aebfcd;
+  line-height: 2;
+  white-space: pre-line;
+  margin-top: 8px;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 0;
+  font-size: 13px;
+  color: #8299ad;
+}
+
+/* 浮上演出 */
+
+.reveal-enabled .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  filter: blur(5px);
+  transition:
+    opacity 1.6s ease,
+    transform 1.6s ease,
+    filter 1.6s ease;
+}
+
+.reveal-enabled .reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* 拡大鑑賞 */
+
+dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 20px;
+  border: none;
+  background: transparent;
+  color: #dce5ee;
+}
+
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+dialog::backdrop {
+  background: rgba(0,5,12,.96);
+  backdrop-filter: blur(8px);
+}
+
+.viewer-image {
+  display: block;
+  max-width: 100%;
+  max-height: 75vh;
+  max-height: 75dvh;
+  object-fit: contain;
+}
+
+.viewer-info {
+  text-align: center;
+  margin-top: 18px;
+  font-family: Georgia, serif;
+  font-size: 10px;
+  letter-spacing: .2em;
+  color: #aebfcd;
+}
+
+.viewer-close {
+  background: transparent;
+  border: 1px solid #8299ad70;
+  padding: 10px 25px;
+  margin-top: 20px;
+  font-size: 12px;
+  letter-spacing: .15em;
+}
+
+body.viewing {
+  overflow: hidden;
+}
+
+/* フッター */
 
 footer {
-  border-top: 1px solid #8197aa44;
-  padding: 25px 0 15px;
   text-align: center;
+  margin-top: 85px;
+  padding: 35px 0;
+  border-top: 1px solid #8299ad40;
 }
 
-.links-title {
-  color: #8196a9;
-  font-size: 10px;
-  letter-spacing: .3em;
+.room-link {
+  display: inline-block;
+  font-size: 13px;
+  margin-bottom: 35px;
+  color: #b8c8d5;
 }
 
 .links {
   display: flex;
   justify-content: center;
-  gap: 25px;
+  gap: 30px;
   margin: 20px 0 30px;
-}
-
-.links a {
-  color: #b1c2d1;
   font-size: 12px;
-  text-decoration: none;
-  letter-spacing: .1em;
 }
 
 .copyright {
   font-size: 10px;
-  letter-spacing: .3em;
-  color: #7d91a4;
+  color: #71879b;
+  letter-spacing: .2em;
 }
 
-dialog {
-  border: none;
-  background: transparent;
-  color: #dce5ee;
-  padding: 0;
-  max-width: 95vw;
-  max-height: 95dvh;
-  overflow: auto;
-}
+/* PC表示 */
 
-dialog::backdrop {
-  background: #010409f2;
-}
-
-dialog img {
-  display: block;
-  max-width: 95vw;
-  max-height: 78dvh;
-  object-fit: contain;
-  margin: auto;
-}
-
-.viewer-title {
-  text-align: center;
-  font-size: 13px;
-  margin: 15px 0;
-  letter-spacing: .1em;
-}
-
-.close {
-  display: block;
-  margin: 12px auto;
-  padding: 10px 25px;
-  border: 1px solid #829aaf77;
-  background: #030810;
-  color: #c3d2df;
-  font-family: inherit;
-  cursor: pointer;
-}
-
-@media (min-width: 768px) {
+@media(min-width:850px) {
   .gallery {
-    columns: 3;
-    column-gap: 28px;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 28px;
   }
 
-  main {
-    padding-top: 75px;
+  .gallery-column {
+    gap: 45px;
+  }
+
+  .frame {
+    padding: 7px;
+  }
+
+  .frame-inner {
+    padding: 4px;
+  }
+
+  .filter {
+    padding: 12px 25px;
   }
 }
 
-@media (min-width: 1100px) {
-  .gallery {
-    columns: 4;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
+@media(prefers-reduced-motion:reduce) {
+  .reveal-enabled .reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
   }
 }
 </style>
@@ -303,253 +409,488 @@ dialog img {
 
 <body>
 
-<div class="background"></div>
-<canvas id="particles" aria-hidden="true"></canvas>
+<canvas id="particles"></canvas>
 <div class="grain"></div>
 
 <main>
 
 <header>
-  <div class="room-number">ROOM 404 — 03</div>
+  <div class="eyebrow">ROOM 404 — 03</div>
   <h1>残像</h1>
-  <div class="line"></div>
-  <p class="welcome">
+  <p class="subtitle">
     まぶたのうらに、<br>
     のこるもの。
   </p>
+  <div class="vertical-line"></div>
 </header>
 
-<div class="gallery" id="gallery"></div>
+<section class="collection-heading">
+  <div class="eyebrow">GALLERY — COLLECTION</div>
+  <p class="subtitle">
+    ひかりのかけらを、<br>
+    ひとつずつ。
+  </p>
+</section>
 
-<p class="end-note">
-  ゆめのかけらは、<br>
-  ここにしずむ。
-</p>
+<div class="filters" id="filters"></div>
 
-<a class="return" href="room.html">
-  ← 沈澱室へ戻る
-</a>
+<div class="collection-count" id="collection-count"></div>
+
+<section class="gallery" id="gallery"></section>
 
 <footer>
-  <div class="links-title">水脈 — LINKS</div>
+  <a class="room-link" href="room.html">
+    ← 沈澱室へ戻る
+  </a>
+
+  <div class="eyebrow">水脈 — LINKS</div>
 
   <div class="links">
-    <a href="https://x.com/s4kr_ame?s=11" target="_blank" rel="noopener noreferrer">X</a>
-    <a href="https://zeta-ai.io/@s4kr_ame?share_id=nsqlxe5ti" target="_blank" rel="noopener noreferrer">ZETA</a>
-    <a href="https://www.tiktok.com/@0r1_404?_r=1&amp;_t=ZS-9BrcAhFal5V" target="_blank" rel="noopener noreferrer">TikTok</a>
+    <a href="https://x.com/s4kr_ame?s=11"
+       target="_blank" rel="noopener">X</a>
+
+    <a href="https://zeta-ai.io/@s4kr_ame?share_id=nsqlxe5ti"
+       target="_blank" rel="noopener">zeta</a>
+
+    <a href="https://www.tiktok.com/@0r1_404?_r=1&_t=ZS-9BrcAhFal5V"
+       target="_blank" rel="noopener">TikTok</a>
   </div>
 
-  <div class="copyright">
-    澱 — ROOM 404
-  </div>
+  <div class="copyright">澱 — ROOM 404</div>
 </footer>
 
 </main>
 
-<dialog id="viewer" aria-label="画像の拡大表示">
-  <img id="large-image" alt="">
-  <div class="viewer-title" id="viewer-title"></div>
-  <button class="close">閉じる ×</button>
+<dialog id="viewer" aria-label="作品の拡大鑑賞">
+  <img class="viewer-image" id="viewer-image" alt="">
+  <div class="viewer-info" id="viewer-info"></div>
+  <button class="viewer-close" id="viewer-close">
+    閉じる
+  </button>
 </dialog>
 
 <script>
 
-// ここに展示する画像を追加する
+// =================================
+// 収蔵作品
+// 新しい画像は末尾に追加する
+// =================================
 
 const artworks = [
 
   {
-    image: "",
-    title: "",
-    caption: "",
-    ratio: "3 / 4"
+    id: "001",
+    image: "gallery-001.png",
+    persons: ["スイ"]
   },
 
   {
-    image: "",
-    title: "",
-    caption: "",
-    ratio: "1 / 1"
+    id: "002",
+    image: "gallery-002.PNG",
+    persons: ["スイ"]
   },
 
   {
-    image: "",
-    title: "",
-    caption: "",
-    ratio: "1 / 1"
+    id: "003",
+    image: "gallery-003.PNG",
+    persons: ["スイ"]
   },
 
   {
-    image: "",
-    title: "",
-    caption: "",
-    ratio: "3 / 4"
-  }
+    id: "004",
+    image: "gallery-004.PNG",
+    persons: ["スイ"]
+  },
+
+  {
+    id: "005",
+    image: "gallery-005.PNG",
+    persons: ["鵺"]
+  },
+
+  {
+    id: "006",
+    image: "gallery-006.PNG",
+    persons: ["鵺"]
+  },
+
+  {
+    id: "007",
+    image: "gallery-007.PNG",
+    persons: ["スイ"]
+  },
+
+  {
+    id: "008",
+    image: "gallery-008.PNG",
+    persons: ["スイ"]
+  },
+
+  {
+    id: "009",
+    image: "gallery-009.PNG",
+    persons: ["チエリ"]
+  },
+
+  {
+    id: "010",
+    image: "gallery-010.PNG",
+    persons: ["チエリ"]
+  },
+
+  {
+    id: "011",
+    image: "gallery-011.PNG",
+    persons: ["チエリ"]
+  },
 
 ];
 
-// ギャラリーの表示
+// =================================
+// 基本設定
+// =================================
 
 const gallery = document.getElementById("gallery");
+const filters = document.getElementById("filters");
+const count = document.getElementById("collection-count");
+
 const viewer = document.getElementById("viewer");
-const largeImage = document.getElementById("large-image");
-const viewerTitle = document.getElementById("viewer-title");
+const viewerImage = document.getElementById("viewer-image");
+const viewerInfo = document.getElementById("viewer-info");
 
-artworks.forEach(art => {
+const categories = [
+  "すべて",
+  "スイ",
+  "鵺",
+  "チエリ"
+];
 
-  const figure = document.createElement("figure");
-  figure.className = "artwork";
+let selected = "すべて";
 
-  const frame = document.createElement(
-    art.image ? "button" : "div"
+const desktop = window.matchMedia("(min-width:850px)");
+
+function element(tag,className,text) {
+  const el = document.createElement(tag);
+
+  if (className) {
+    el.className = className;
+  }
+
+  if (text !== undefined) {
+    el.textContent = text;
+  }
+
+  return el;
+}
+
+// =================================
+// 浮上演出
+// =================================
+
+let observer;
+
+if ("IntersectionObserver" in window) {
+  document.body.classList.add("reveal-enabled");
+
+  observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  },{
+    threshold: 0,
+    rootMargin: "0px 0px -20px 0px"
+  });
+}
+
+// =================================
+// 拡大鑑賞
+// =================================
+
+function openArtwork(art) {
+  viewerImage.src = art.image;
+  viewerImage.alt = art.title || art.persons.join(" / ");
+
+  viewerInfo.textContent =
+    "FRAGMENT — " + art.id;
+
+  viewer.showModal();
+  document.body.classList.add("viewing");
+}
+
+document.getElementById("viewer-close")
+  .addEventListener("click",() => {
+    viewer.close();
+  });
+
+viewer.addEventListener("click",event => {
+  if (event.target === viewer) {
+    viewer.close();
+  }
+});
+
+viewer.addEventListener("close",() => {
+  document.body.classList.remove("viewing");
+  viewerImage.removeAttribute("src");
+});
+
+// =================================
+// 額縁と作品情報
+// =================================
+
+function makeArtwork(art) {
+
+  const figure = element("figure","artwork reveal");
+
+  const frame = element("button","frame");
+  frame.type = "button";
+
+  frame.setAttribute(
+    "aria-label",
+    "作品 " + art.id + " を拡大する"
   );
 
-  frame.className = "frame";
+  const inner = element("span","frame-inner");
 
-  const inner = document.createElement("div");
-  inner.className = "frame-inner";
+  const img = document.createElement("img");
+  img.src = art.image;
+  img.alt = art.title || art.persons.join(" / ");
+  img.loading = "lazy";
+  img.decoding = "async";
 
-  if (art.image) {
-
-    const img = document.createElement("img");
-    img.src = art.image;
-    img.alt = art.title || "残像の展示作品";
-    img.loading = "lazy";
-
-    inner.append(img);
-
-    frame.type = "button";
-    frame.setAttribute(
-      "aria-label",
-      (art.title || "展示作品") + "を拡大"
-    );
-
-    frame.addEventListener("click", () => {
-      largeImage.src = art.image;
-      largeImage.alt = img.alt;
-      viewerTitle.textContent = art.title || "";
-      viewer.showModal();
-    });
-
-  } else {
-
-    frame.classList.add("empty-frame");
-
-    const placeholder = document.createElement("div");
-    placeholder.className = "placeholder";
-    placeholder.style.aspectRatio = art.ratio || "3 / 4";
-    placeholder.textContent = "準備中";
-
-    inner.append(placeholder);
-
-  }
-
+  inner.append(img);
   frame.append(inner);
-  figure.append(frame);
 
-  if (art.title || art.caption) {
+  frame.addEventListener("click",() => {
+    openArtwork(art);
+  });
 
-    const caption = document.createElement("figcaption");
+  const info = element("figcaption","artwork-info");
 
-    if (art.title) {
-      const title = document.createElement("div");
-      title.className = "art-title";
-      title.textContent = art.title;
-      caption.append(title);
-    }
+  info.append(
+    element(
+      "div",
+      "artwork-number",
+      "FRAGMENT — " + art.id
+    ),
+    element(
+      "div",
+      "artwork-person",
+      art.persons.join(" / ")
+    )
+  );
 
-    if (art.caption) {
-      const text = document.createElement("div");
-      text.className = "art-caption";
-      text.textContent = art.caption;
-      caption.append(text);
-    }
-
-    figure.append(caption);
-
+  if (art.title) {
+    info.append(
+      element("div","artwork-title",art.title)
+    );
   }
 
-  gallery.append(figure);
+  if (art.caption) {
+    info.append(
+      element("div","artwork-caption",art.caption)
+    );
+  }
 
+  figure.append(frame,info);
+
+  return figure;
+}
+
+// =================================
+// 展示室の描画
+// =================================
+
+function renderGallery() {
+
+  if (observer) {
+    observer.disconnect();
+  }
+
+  gallery.replaceChildren();
+
+  // 登録順を反転し、新しい作品を先頭へ
+
+  const visibleArtworks = artworks
+    .filter(art =>
+      selected === "すべて" ||
+      art.persons.includes(selected)
+    )
+    .reverse();
+
+  count.textContent =
+    visibleArtworks.length + " FRAGMENTS";
+
+  if (visibleArtworks.length === 0) {
+    gallery.append(
+      element(
+        "p",
+        "empty",
+        "まだ、なにもねむっていない。"
+      )
+    );
+    return;
+  }
+
+  const columnCount = desktop.matches ? 4 : 2;
+
+  const columns = Array.from(
+    {length:columnCount},
+    () => element("div","gallery-column")
+  );
+
+  columns.forEach(column => {
+    gallery.append(column);
+  });
+
+  visibleArtworks.forEach((art,index) => {
+
+    const figure = makeArtwork(art);
+
+    columns[index % columnCount].append(figure);
+
+    if (observer) {
+      observer.observe(figure);
+    } else {
+      figure.classList.add("visible");
+    }
+  });
+}
+
+// =================================
+// 人物別フィルター
+// =================================
+
+categories.forEach(category => {
+
+  const button = element(
+    "button",
+    "filter",
+    category
+  );
+
+  button.type = "button";
+
+  button.classList.toggle(
+    "active",
+    category === selected
+  );
+
+  button.setAttribute(
+    "aria-pressed",
+    String(category === selected)
+  );
+
+  button.addEventListener("click",() => {
+
+    selected = category;
+
+    filters.querySelectorAll(".filter")
+      .forEach(item => {
+
+        const active =
+          item.textContent === selected;
+
+        item.classList.toggle("active",active);
+
+        item.setAttribute(
+          "aria-pressed",
+          String(active)
+        );
+      });
+
+    renderGallery();
+  });
+
+  filters.append(button);
 });
 
-document.querySelector(".close")
-  .addEventListener("click", () => viewer.close());
+if (desktop.addEventListener) {
+  desktop.addEventListener("change",renderGallery);
+} else {
+  desktop.addListener(renderGallery);
+}
 
-viewer.addEventListener("click", event => {
-  if (event.target === viewer) viewer.close();
-});
+renderGallery();
 
-// 漂う粒子
+// =================================
+// 海中を漂う粒子
+// =================================
 
 const canvas = document.getElementById("particles");
 const ctx = canvas.getContext("2d");
 
-const reduced = matchMedia(
-  "(prefers-reduced-motion: reduce)"
-).matches;
-
-let w, h, particles;
+let width;
+let height;
+let particles = [];
 
 function resize() {
-  const dpr = Math.min(devicePixelRatio || 1, 2);
 
-  w = innerWidth;
-  h = innerHeight;
+  width = window.innerWidth;
+  height = window.innerHeight;
 
-  canvas.width = w * dpr;
-  canvas.height = h * dpr;
-
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-  particles = Array.from(
-    { length: w < 768 ? 65 : 120 },
-    () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      r: Math.random() * 1.3 + .2,
-      speed: Math.random() * .16 + .04,
-      alpha: Math.random() * .35 + .06,
-      phase: Math.random() * Math.PI * 2
-    })
+  const dpr = Math.min(
+    window.devicePixelRatio || 1,
+    2
   );
+
+  canvas.width = width * dpr;
+  canvas.height = height * dpr;
+
+  canvas.style.width = width + "px";
+  canvas.style.height = height + "px";
+
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+
+  particles = Array.from({
+    length: Math.min(85,Math.floor(width / 6))
+  },() => ({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    r: Math.random() * 1.5 + .3,
+    speed: Math.random() * .22 + .05,
+    opacity: Math.random() * .35 + .08,
+    drift: Math.random() * .3 - .15
+  }));
 }
 
-function animate(time = 0) {
-  ctx.clearRect(0, 0, w, h);
+function animate() {
+
+  ctx.clearRect(0,0,width,height);
 
   particles.forEach(p => {
-    if (!reduced) {
-      p.y += p.speed;
-      p.x += Math.sin(
-        time * .0005 + p.phase
-      ) * .12;
 
-      if (p.y > h + 5) {
-        p.y = -5;
-        p.x = Math.random() * w;
-      }
-    }
+    p.y -= p.speed;
+    p.x += p.drift;
+
+    if (p.y < -5) p.y = height + 5;
+    if (p.x < -5) p.x = width + 5;
+    if (p.x > width + 5) p.x = -5;
 
     ctx.beginPath();
-    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.arc(p.x,p.y,p.r,0,Math.PI * 2);
+
     ctx.fillStyle =
-      `rgba(205,225,245,${p.alpha})`;
+      `rgba(180,205,225,${p.opacity})`;
+
     ctx.fill();
   });
 
-  if (!reduced) requestAnimationFrame(animate);
+  requestAnimationFrame(animate);
 }
 
-if (ctx) {
-  resize();
+resize();
+
+window.addEventListener("resize",resize);
+
+if (!window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches) {
   animate();
-
-  addEventListener("resize", () => {
-    resize();
-    if (reduced) animate();
-  });
 }
+
 </script>
 
 </body>
