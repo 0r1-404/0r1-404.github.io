@@ -822,7 +822,8 @@ function makeBook(story, reveal = false) {
   return book;
 }
 
-stories.forEach(story => {
+// 本棚を新作順に表示
+[...stories].reverse().forEach(story => {
   shelf.append(makeBook(story,true));
 });
 
