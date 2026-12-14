@@ -1,1 +1,825 @@
 
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>仕立室 — 404号室</title>
+
+<style>
+@font-face {
+  font-family: Nijimi;
+  src: url("nijimi.otf") format("opentype");
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #030810;
+  color: #dce5ee;
+  font-family: Nijimi, "Yu Mincho", serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(rgba(3,8,16,.35),rgba(3,8,16,.65)),
+    url("内部用.png") center / cover no-repeat;
+  z-index: -3;
+}
+
+#particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -2;
+}
+
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .08;
+  z-index: 10;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 65px 25px 25px;
+}
+
+/* ページ見出し */
+
+header {
+  text-align: center;
+  padding-bottom: 50px;
+}
+
+.eyebrow {
+  font-family: Georgia, serif;
+  font-size: 10px;
+  letter-spacing: .3em;
+  color: #92a8bc;
+}
+
+h1 {
+  font-size: 38px;
+  font-weight: normal;
+  letter-spacing: .25em;
+  margin: 25px 0 18px;
+}
+
+.subtitle {
+  font-size: 13px;
+  line-height: 2.4;
+  letter-spacing: .12em;
+  color: #aebfcd;
+}
+
+.vertical-line {
+  width: 1px;
+  height: 55px;
+  background: linear-gradient(
+    transparent,
+    #8299ad,
+    transparent
+  );
+  margin: 30px auto 0;
+}
+
+/* コレクション見出し */
+
+.collection-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.collection-heading .subtitle {
+  margin-top: 18px;
+}
+
+.collection-count {
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: 10px;
+  letter-spacing: .2em;
+  color: #92a8bc;
+  padding: 20px 0 35px;
+  border-top: 1px solid #8299ad40;
+}
+
+/* 衣装コレクション */
+
+.collection {
+  padding: 35px 0 50px;
+  border-bottom: 1px solid #8299ad40;
+  margin-bottom: 30px;
+}
+
+.collection-number {
+  font-family: Georgia, serif;
+  font-size: 10px;
+  letter-spacing: .2em;
+  color: #92a8bc;
+  text-align: center;
+}
+
+.collection-title {
+  font-family: Georgia, serif;
+  font-size: 24px;
+  font-style: italic;
+  font-weight: normal;
+  letter-spacing: .04em;
+  text-align: center;
+  line-height: 1.5;
+  margin: 15px 0 30px;
+}
+
+/* スカート・パンツの展示 */
+
+.lookbook {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 25px;
+}
+
+.look {
+  margin: 0;
+  min-width: 0;
+}
+
+.look-label {
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: 10px;
+  letter-spacing: .2em;
+  color: #aebfcd;
+  margin-top: 15px;
+}
+
+/* 銀色の額縁 */
+
+.frame {
+  display: block;
+  width: 100%;
+  padding: 5px;
+  border: 1px solid #a6afb9;
+
+  background: linear-gradient(
+    135deg,
+    #b9c0c8 0%,
+    #535e6a 20%,
+    #8b96a2 45%,
+    #424c57 70%,
+    #a8b1bb 100%
+  );
+
+  box-shadow:
+    0 5px 18px #0009,
+    inset 0 0 0 1px #dce5ee40;
+
+  transition:
+    transform .5s ease,
+    box-shadow .5s ease;
+}
+
+.frame-inner {
+  display: block;
+  padding: 3px;
+  background: #111923;
+  border: 1px solid #d3dbe280;
+}
+
+.frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+
+.frame:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 24px #000b;
+}
+
+/* noteへの導線 */
+
+.pattern-link {
+  display: block;
+  width: fit-content;
+  min-width: 220px;
+  max-width: 100%;
+  margin: 35px auto 0;
+  padding: 15px 25px;
+  border: 1px solid #8299ad80;
+  background: #07111b80;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: .12em;
+  transition:
+    background .4s,
+    border-color .4s;
+}
+
+.pattern-link:hover {
+  background: #a7bacb25;
+  border-color: #a7bacb;
+}
+
+.pattern-link-en {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 9px;
+  letter-spacing: .18em;
+  color: #92a8bc;
+  margin-top: 8px;
+}
+
+/* 浮上演出 */
+
+.reveal-enabled .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  filter: blur(5px);
+  transition:
+    opacity 1.6s ease,
+    transform 1.6s ease,
+    filter 1.6s ease;
+}
+
+.reveal-enabled .reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* 拡大鑑賞 */
+
+dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 20px;
+  border: none;
+  background: transparent;
+  color: #dce5ee;
+}
+
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+dialog::backdrop {
+  background: rgba(0,5,12,.96);
+  backdrop-filter: blur(8px);
+}
+
+.viewer-image {
+  display: block;
+  max-width: 100%;
+  max-height: 75vh;
+  max-height: 75dvh;
+  object-fit: contain;
+}
+
+.viewer-info {
+  text-align: center;
+  margin-top: 18px;
+  font-family: Georgia, serif;
+  font-size: 10px;
+  line-height: 2;
+  letter-spacing: .15em;
+  color: #aebfcd;
+}
+
+.viewer-close {
+  background: transparent;
+  border: 1px solid #8299ad70;
+  padding: 10px 25px;
+  margin-top: 20px;
+  font-size: 12px;
+  letter-spacing: .15em;
+}
+
+body.viewing {
+  overflow: hidden;
+}
+
+/* フッター */
+
+footer {
+  text-align: center;
+  margin-top: 55px;
+  padding: 35px 0;
+  border-top: 1px solid #8299ad40;
+}
+
+.room-link {
+  display: inline-block;
+  font-size: 13px;
+  margin-bottom: 35px;
+  color: #b8c8d5;
+}
+
+.links {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin: 20px 0 30px;
+  font-size: 12px;
+}
+
+.copyright {
+  font-size: 10px;
+  color: #71879b;
+  letter-spacing: .2em;
+}
+
+/* PC表示 */
+
+@media(min-width:850px) {
+  .lookbook {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 28px;
+  }
+
+  .collection {
+    padding: 45px 0 65px;
+    margin-bottom: 45px;
+  }
+
+  .collection-title {
+    font-size: 30px;
+    margin-bottom: 35px;
+  }
+
+  .frame {
+    padding: 7px;
+  }
+
+  .frame-inner {
+    padding: 4px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .reveal-enabled .reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+<div class="grain"></div>
+
+<main>
+
+<header>
+  <div class="eyebrow">ROOM 404 — 05</div>
+  <h1>仕立室</h1>
+  <p class="subtitle">
+    ゆめにみたころもを、<br>
+    ぬいあわせて。
+  </p>
+  <div class="vertical-line"></div>
+</header>
+
+<section class="collection-heading">
+  <div class="eyebrow">ATELIER — COLLECTION</div>
+  <p class="subtitle">
+    まだみぬすがたに、<br>
+    そっと、そでをとおす。
+  </p>
+</section>
+
+<div class="collection-count" id="collection-count"></div>
+
+<section id="atelier"></section>
+
+<footer>
+  <a class="room-link" href="room.html">
+    ← 沈澱室へ戻る
+  </a>
+
+  <div class="eyebrow">水脈 — LINKS</div>
+
+  <div class="links">
+    <a href="https://x.com/s4kr_ame?s=11"
+       target="_blank" rel="noopener">X</a>
+
+    <a href="https://zeta-ai.io/@s4kr_ame?share_id=nsqlxe5ti"
+       target="_blank" rel="noopener">zeta</a>
+
+    <a href="https://www.tiktok.com/@0r1_404?_r=1&_t=ZS-9BrcAhFal5V"
+       target="_blank" rel="noopener">TikTok</a>
+  </div>
+
+  <div class="copyright">澱 — ROOM 404</div>
+</footer>
+
+</main>
+
+<dialog id="viewer" aria-label="衣装の拡大鑑賞">
+  <img class="viewer-image" id="viewer-image" alt="">
+  <div class="viewer-info" id="viewer-info"></div>
+  <button class="viewer-close" id="viewer-close">
+    閉じる
+  </button>
+</dialog>
+
+<script>
+
+// =================================
+// 衣装コレクション
+// 新しい衣装は末尾に追加する
+// =================================
+
+const collections = [
+
+  {
+    id: "001",
+    title: "Military Balletcore",
+    skirt: "atelier-001-skirt.jpeg",
+    pants: "atelier-001-pants.jpeg",
+    note: "https://note.com/s4kr_ame/n/n20060bd5c709?sub_rt=share_b"
+  },
+
+  {
+    id: "002",
+    title: "Holographic Doll",
+    skirt: "atelier-002-skirt.jpeg",
+    pants: "atelier-002-pants.jpeg",
+    note: "https://note.com/s4kr_ame/n/nd254b5c4f06d?sub_rt=share_b"
+  },
+
+  {
+    id: "003",
+    title: "Rococo Jersey",
+    skirt: "atelier-003-skirt.jpeg",
+    pants: "atelier-003-pants.jpeg",
+    note: "https://note.com/s4kr_ame/n/ncc977544f530?sub_rt=share_b"
+  },
+
+  {
+    id: "004",
+    title: "Baroque China",
+    skirt: "atelier-004-skirt.jpeg",
+    pants: "atelier-004-pants.jpeg",
+    note: "https://note.com/s4kr_ame/n/n512becc90ec0?sub_rt=share_b"
+  },
+
+];
+
+// =================================
+// 基本設定
+// =================================
+
+const atelier = document.getElementById("atelier");
+const count = document.getElementById("collection-count");
+
+const viewer = document.getElementById("viewer");
+const viewerImage = document.getElementById("viewer-image");
+const viewerInfo = document.getElementById("viewer-info");
+
+function element(tag,className,text) {
+
+  const el = document.createElement(tag);
+
+  if (className) {
+    el.className = className;
+  }
+
+  if (text !== undefined) {
+    el.textContent = text;
+  }
+
+  return el;
+}
+
+// =================================
+// 浮上演出
+// =================================
+
+let observer;
+
+if ("IntersectionObserver" in window) {
+
+  document.body.classList.add("reveal-enabled");
+
+  observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+
+    });
+
+  },{
+    threshold: 0,
+    rootMargin: "0px 0px -20px 0px"
+  });
+}
+
+// =================================
+// 拡大鑑賞
+// =================================
+
+function openArtwork(collection,image,style) {
+
+  viewerImage.src = image;
+
+  viewerImage.alt =
+    collection.title + " / " + style;
+
+  viewerInfo.textContent =
+    collection.title + " — " + style;
+
+  viewer.showModal();
+
+  document.body.classList.add("viewing");
+}
+
+document.getElementById("viewer-close")
+  .addEventListener("click",() => {
+    viewer.close();
+  });
+
+viewer.addEventListener("click",event => {
+
+  if (event.target === viewer) {
+    viewer.close();
+  }
+
+});
+
+viewer.addEventListener("close",() => {
+
+  document.body.classList.remove("viewing");
+  viewerImage.removeAttribute("src");
+
+});
+
+// =================================
+// 衣装画像と額縁
+// =================================
+
+function makeLook(collection,image,style) {
+
+  const figure = element("figure","look reveal");
+
+  const frame = element("button","frame");
+  frame.type = "button";
+
+  frame.setAttribute(
+    "aria-label",
+    collection.title + " " + style + " を拡大する"
+  );
+
+  const inner = element("span","frame-inner");
+
+  const img = document.createElement("img");
+
+  img.src = image;
+  img.alt = collection.title + " / " + style;
+  img.loading = "lazy";
+  img.decoding = "async";
+
+  inner.append(img);
+  frame.append(inner);
+
+  frame.addEventListener("click",() => {
+    openArtwork(collection,image,style);
+  });
+
+  const label = element(
+    "figcaption",
+    "look-label",
+    style + " — 04 SAMPLES"
+  );
+
+  figure.append(frame,label);
+
+  return figure;
+}
+
+// =================================
+// コレクションの作成
+// =================================
+
+function makeCollection(collection) {
+
+  const section = element("article","collection");
+
+  section.id = "collection-" + collection.id;
+
+  const heading = element("div","reveal");
+
+  const number = element(
+    "div",
+    "collection-number",
+    "COLLECTION — " + collection.id
+  );
+
+  const title = element(
+    "h2",
+    "collection-title",
+    collection.title
+  );
+
+  heading.append(number,title);
+
+  const lookbook = element("div","lookbook");
+
+  lookbook.append(
+
+    makeLook(
+      collection,
+      collection.skirt,
+      "SKIRT STYLE"
+    ),
+
+    makeLook(
+      collection,
+      collection.pants,
+      "PANTS STYLE"
+    )
+
+  );
+
+  // noteへのリンク
+
+  const link = element(
+    "a",
+    "pattern-link reveal",
+    "型紙をひらく ↗"
+  );
+
+  link.href = collection.note;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+
+  link.append(
+    element(
+      "span",
+      "pattern-link-en",
+      "PROMPT — note"
+    )
+  );
+
+  section.append(heading,lookbook,link);
+
+  return section;
+}
+
+// =================================
+// 仕立室の描画
+// =================================
+
+function renderAtelier() {
+
+  count.textContent =
+    collections.length + " COLLECTIONS";
+
+  // 新しい衣装を先頭に展示する
+
+  [...collections].reverse().forEach(collection => {
+
+    const section = makeCollection(collection);
+
+    atelier.append(section);
+
+    section.querySelectorAll(".reveal")
+      .forEach(item => {
+
+        if (observer) {
+          observer.observe(item);
+        } else {
+          item.classList.add("visible");
+        }
+
+      });
+
+  });
+}
+
+renderAtelier();
+
+// =================================
+// 海中を漂う粒子
+// =================================
+
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+let width;
+let height;
+let particles = [];
+
+function resize() {
+
+  width = window.innerWidth;
+  height = window.innerHeight;
+
+  const dpr = Math.min(
+    window.devicePixelRatio || 1,
+    2
+  );
+
+  canvas.width = width * dpr;
+  canvas.height = height * dpr;
+
+  canvas.style.width = width + "px";
+  canvas.style.height = height + "px";
+
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+
+  particles = Array.from({
+    length: Math.min(85,Math.floor(width / 6))
+  },() => ({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    r: Math.random() * 1.5 + .3,
+    speed: Math.random() * .22 + .05,
+    opacity: Math.random() * .35 + .08,
+    drift: Math.random() * .3 - .15
+  }));
+}
+
+function animate() {
+
+  ctx.clearRect(0,0,width,height);
+
+  particles.forEach(p => {
+
+    p.y -= p.speed;
+    p.x += p.drift;
+
+    if (p.y < -5) p.y = height + 5;
+    if (p.x < -5) p.x = width + 5;
+    if (p.x > width + 5) p.x = -5;
+
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI * 2);
+
+    ctx.fillStyle =
+      `rgba(180,205,225,${p.opacity})`;
+
+    ctx.fill();
+
+  });
+
+  requestAnimationFrame(animate);
+}
+
+resize();
+
+window.addEventListener("resize",resize);
+
+if (!window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches) {
+  animate();
+}
+
+</script>
+
+</body>
+</html>
