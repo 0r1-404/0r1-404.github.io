@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -66,14 +65,8 @@ header {
 }
 
 @keyframes arrival {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .room-number {
@@ -115,10 +108,7 @@ h1 {
   width: 1px;
   height: 40px;
   margin: 15px auto 0;
-  background: linear-gradient(
-    #a5b7c688,
-    transparent
-  );
+  background: linear-gradient(#a5b7c688, transparent);
 }
 
 /* 浮かび上がる演出 */
@@ -127,10 +117,7 @@ h1 {
   opacity: 0;
   transform: translateY(24px);
   filter: blur(5px);
-  transition:
-    opacity 1.8s ease,
-    transform 1.8s ease,
-    filter 1.8s ease;
+  transition: opacity 1.8s ease, transform 1.8s ease, filter 1.8s ease;
 }
 
 .reveal-enabled .reveal.visible {
@@ -176,13 +163,7 @@ h1 {
   padding: 5px;
   border: 1px solid #a5b7c6;
   border-radius: 0;
-  background: linear-gradient(
-    135deg,
-    #566572,
-    #192631 30%,
-    #344653 70%,
-    #8295a3
-  );
+  background: linear-gradient(135deg, #566572, #192631 30%, #344653 70%, #8295a3);
   box-shadow: 0 8px 30px #0009;
   cursor: zoom-in;
 }
@@ -336,166 +317,6 @@ summary:focus-visible,
   overflow-wrap: anywhere;
 }
 
-/* 特別展示への境界 */
-
-.depth-divider {
-  text-align: center;
-  margin: 95px auto 70px;
-}
-
-.depth-divider span {
-  display: block;
-  font-size: 9px;
-  color: #8299ad;
-  letter-spacing: .35em;
-  margin: 20px 0;
-}
-
-.depth-line {
-  width: 1px;
-  height: 65px;
-  margin: auto;
-  background: linear-gradient(
-    transparent,
-    #a5b7c677,
-    transparent
-  );
-}
-
-/* 共通衣装 */
-
-.wardrobe {
-  max-width: 850px;
-  margin: auto;
-}
-
-.wardrobe-header {
-  text-align: center;
-  margin-bottom: 45px;
-}
-
-.wardrobe-heading {
-  font-size: 29px;
-  font-weight: normal;
-  letter-spacing: .2em;
-  margin: 22px 0;
-}
-
-.collection {
-  padding: 25px 12px;
-  border-top: 1px solid #829aaf66;
-  border-bottom: 1px solid #829aaf66;
-  background: linear-gradient(
-    180deg,
-    #07121c99,
-    #020810bb,
-    #07121c55
-  );
-}
-
-.collection-number {
-  text-align: center;
-  font-size: 10px;
-  letter-spacing: .35em;
-  color: #8299ad;
-  margin: 5px 0 20px;
-}
-
-.collection-title {
-  font-size: 23px;
-  font-weight: normal;
-  text-align: center;
-  letter-spacing: .15em;
-  line-height: 1.8;
-  margin: 18px 0;
-}
-
-.collection-description {
-  text-align: center;
-  font-size: 12px;
-  line-height: 2.5;
-  letter-spacing: .1em;
-  color: #b1c2d1;
-  margin-bottom: 35px;
-}
-
-/* 三連画風の礼装展示 */
-
-.collection-images {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 4px;
-  align-items: center;
-  margin: 25px 0 35px;
-}
-
-.collection-image {
-  min-width: 0;
-  text-align: center;
-}
-
-.collection-image .frame {
-  padding: 1px;
-  background: #a5b7c677;
-  border-color: #a5b7c655;
-  box-shadow: 0 0 20px #759fc422;
-}
-
-.collection-image .frame-inner {
-  padding: 0;
-  border: none;
-  background: #030810;
-}
-
-.collection-image img {
-  width: 100%;
-  aspect-ratio: 2 / 3;
-  object-fit: cover;
-  object-position: center;
-}
-
-.collection-image:nth-child(2) {
-  transform: translateY(-10px);
-}
-
-.collection-image .roman {
-  font-size: 9px;
-  letter-spacing: .15em;
-  margin-top: 12px;
-}
-
-.palette {
-  display: flex;
-  justify-content: center;
-  gap: 9px;
-  margin: 25px 0 15px;
-}
-
-.palette span {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  border: 1px solid #8299ad77;
-}
-
-.palette-caption {
-  font-size: 9px;
-  color: #8299ad;
-  text-align: center;
-  letter-spacing: .2em;
-  line-height: 2;
-  margin-bottom: 35px;
-}
-
-.collection .prompt-box {
-  min-height: 230px;
-}
-
-.collection-materials {
-  max-width: 650px;
-  margin: auto;
-}
-
 /* フッター */
 
 .return {
@@ -582,7 +403,7 @@ dialog img {
   cursor: pointer;
 }
 
-/* PC版 */
+/* PC版：2列×2段 */
 
 @media (min-width: 850px) {
   main {
@@ -594,33 +415,13 @@ dialog img {
   }
 
   .entities {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    max-width: none;
-    gap: 35px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 875px;
+    gap: 100px 35px;
   }
 
-  .reveal-enabled .entity:nth-child(2) {
+  .reveal-enabled .entity:nth-child(even) {
     transition-delay: .25s;
-  }
-
-  .reveal-enabled .entity:nth-child(3) {
-    transition-delay: .5s;
-  }
-
-  .collection {
-    padding: 40px 30px;
-  }
-
-  .collection-images {
-    gap: 12px;
-  }
-
-  .collection-image:nth-child(2) {
-    transform: translateY(-18px);
-  }
-
-  .depth-divider {
-    margin-top: 130px;
   }
 }
 
@@ -662,79 +463,6 @@ dialog img {
 
 <div class="entities" id="entities"></div>
 
-<div class="depth-divider reveal">
-  <div class="depth-line"></div>
-  <span>DEEPER</span>
-  <div class="depth-line"></div>
-</div>
-
-<section class="wardrobe">
-
-  <div class="wardrobe-header reveal">
-    <div class="room-number">SPECIAL EXHIBITION</div>
-    <h2 class="wardrobe-heading">共通衣装</h2>
-    <div class="line"></div>
-    <p class="welcome">
-      おなじうみのそこに、<br>
-      ねむるもの。
-    </p>
-  </div>
-
-  <article class="collection reveal">
-
-    <div class="collection-number">
-      COLLECTION — 001
-    </div>
-
-    <h3 class="collection-title">
-      沈澱室 — 共通礼装
-    </h3>
-
-    <p class="collection-description">
-      ほしのひかりも、とどかぬそこへ。<br>
-      おなじしじまを、まとって。
-    </p>
-
-    <div class="collection-images" id="collection-images"></div>
-
-    <div class="palette" aria-label="共通礼装のカラーパレット">
-      <span style="background:#08090d"></span>
-      <span style="background:#101c36"></span>
-      <span style="background:#28264d"></span>
-      <span style="background:#666b75"></span>
-      <span style="background:#bdc5d1"></span>
-      <span style="background:#eeeef0"></span>
-    </div>
-
-    <div class="palette-caption">
-      ABYSSAL OCEAN<br>
-      COSMIC SILENCE
-    </div>
-
-    <div class="collection-materials">
-
-      <details>
-        <summary>生成資料をひらく</summary>
-
-        <div class="detail-content">
-
-          <div id="common-prompt"></div>
-
-          <div class="notes">
-            <div class="section-label">NOTES — 補足</div>
-            <p>衣装のデザインは固定していません。
-それぞれの容姿に合わせて、自由に仕立てていただけます。</p>
-          </div>
-
-        </div>
-      </details>
-
-    </div>
-
-  </article>
-
-</section>
-
 <a class="return" href="room.html">
   ← 沈澱室へ戻る
 </a>
@@ -773,7 +501,6 @@ const entities = [
     name: "スイ",
     roman: "SUI",
     image: "sui-main.PNG",
-    ceremonial: "sui.png",
 
     appearance: `solo adult man, androgynous appearance, slender silhouette, very pale porcelain skin, cool gray eyes, half-lidded eyes, calm detached expression, muted steel-blue hair, jellyfish haircut, rounded layered upper hair, long wispy lower layers past shoulders, soft uneven bangs, long face-framing strands, slightly messy airy hair, multiple silver ear piercings, small silver hoop earrings, silver helix piercings, silver ear cuffs`,
 
@@ -787,9 +514,8 @@ const entities = [
     name: "鵺",
     roman: "NUE",
     image: "nue-main.PNG",
-    ceremonial: "nue.png",
 
-        appearance: `solo, exactly one character, single subject, single-character portrait,
+    appearance: `solo, exactly one character, single subject, single-character portrait,
 (deep dark grayish brown skin:1.5), (dark desaturated brown complexion:1.4), cool undertones, consistent dark brown skin on face, neck and hands,
 androgynous appearance, slender build, long limbs,
 (short chin-length black bob:1.2), (thick blunt bangs:1.3), (symmetrical long thin face-framing braids reaching the chest:1.4), subtle dark ultramarine blue hair streaks,
@@ -807,7 +533,6 @@ long slender fingers, sharp pointed black fingernails`,
     name: "チエリ",
     roman: "CHIERI",
     image: "chieri-main.PNG",
-    ceremonial: "chieri.png",
 
     appearance: `1girl, solo, fresh facial features, smooth clear skin, balanced build,
 
@@ -819,31 +544,30 @@ large round eyes, big round irises, blue eyes, glossy eyes, clear eye highlights
 
     notes: `金髪から青髪へのグラデーション。
 鼻と頬のそばかすがチャームポイントです。`
+  },
+
+  {
+    name: "縫",
+    roman: "NUI",
+    image: "nui-main.PNG",
+
+    appearance: `solo adult woman, 28-year-old woman, 170cm tall, graceful hourglass silhouette, balanced feminine proportions, elegant mature feminine facial features, pale porcelain skin, cool skin undertones,
+
+deep blue-black hair, glossy silky hair, subtle cool navy blue sheen, symmetrical braided double buns, symmetrical looped braids hanging beneath both buns,
+
+(two long straight sidelocks:1.5), (long unbraided face-framing hair strands reaching the chest:1.5), one long straight sidelock on each side of her face, both long sidelocks hanging freely in front of her shoulders, separate from the looped braids,
+
+(short blunt micro bangs:1.5), (straight horizontal bangs ending above the eyebrows:1.5), evenly cut straight fringe across the forehead, symmetrical blunt-cut fringe, uniform bang length, both eyebrows completely visible beneath the bangs, small visible gap between the bangs and eyebrows, no parting in the bangs,
+
+thin gently downward-sloping eyebrows, sharp feline almond-shaped eyes, distinctly upturned outer eye corners, elongated cat-like eye shape, deep black irises, matte black irises without catchlights, long thick upper eyelashes, distinct long lower eyelashes, elongated outer eyelashes, dark burgundy eyeshadow, reddish eye makeup around the upper and lower eyelids, subtle glossy eyelids, deep burgundy lipstick, subtle mysterious smile, calm confident expression, elegant doll-like beauty`,
+
+    outfit: `elegant gothic Japanese maid outfit, fusion of traditional Japanese kimono and Victorian maid fashion, deep midnight navy blue and muted dusty blue-gray color palette, ivory white apron, black lace details, white frilled lace maid headband, fitted midnight navy kimono bodice, traditional overlapping kimono collar, muted blue-gray collar trim, delicate black floral lace high-neck inner garment, dramatically long flowing furisode sleeves, wide hanging kimono sleeves, muted blue-gray sleeve lining, black lace sleeve trim, structured black leather underbust corset, dusty blue-gray corset lacing, silver eyelets, ivory white maid apron with wide ruffled shoulder straps, long asymmetrical apron with delicate white lace edging, floor-length mermaid silhouette kimono skirt, fitted hips and thighs, dramatically flared hem, long flowing train, layered muted blue-gray inner skirt, delicate black lace gloves, black Victorian lace-up boots`,
+
+    notes: `左右のお団子と輪状の三つ編み、長い横髪が特徴です。
+吊り上がった猫目に、深い臙脂色の化粧を施しています。`
   }
 
 ];
-
-// ========================================
-// 共通礼装
-// ========================================
-
-const commonOutfit = `(modest ceremonial formalwear:1.5), (fully clothed:1.5), (high-neck clothing:1.4), (fully covered chest and shoulders:1.5), (long sleeves:1.3), opaque garments, dignified and elegant attire,
-
-bespoke ceremonial attire inspired by ceremonial court fashion and sacred ritual vestments, sophisticated avant-garde tailoring,
-
-a ceremonial fashion collection inspired by the abyssal ocean, cosmic silence, submerged starlight, and drifting sediment,
-
-solemn, sacred, enigmatic, otherworldly, understated gothic elegance, quiet beauty,
-
-jet black, midnight blue, deep indigo, ash gray, luminous silver and pearl white,
-
-luxurious opaque satin, silk brocade, intricate silver embroidery, iridescent water-like reflections, delicate shimmering particles, sculptural silver ornaments resembling liquid metal,
-
-floating translucent outer capes, ethereal decorative fabric ribbons, flowing external fabric layers resembling underwater currents,
-
-refined layered construction, elaborate ceremonial ornamentation, elegant silhouette,
-
-unique randomized outfit design, individually tailored to the character, no fixed garment combination, cohesive ceremonial fashion collection`;
 
 // ========================================
 // 表示処理
@@ -862,22 +586,15 @@ function element(tag, className, text) {
   return node;
 }
 
-function createFrame(character, ceremonial = false) {
+function createFrame(character) {
 
   const frame = element("button", "frame");
   frame.type = "button";
 
-  const imageSource = ceremonial
-    ? character.ceremonial
-    : character.image;
+  const imageSource = character.image;
+  const imageLabel = character.name + " — 基本衣装";
 
-  const imageLabel = character.name +
-    (ceremonial ? " — 共通礼装" : " — 基本衣装");
-
-  frame.setAttribute(
-    "aria-label",
-    imageLabel + "の画像を拡大"
-  );
+  frame.setAttribute("aria-label", imageLabel + "の画像を拡大");
 
   const inner = element("div", "frame-inner");
   const img = element("img");
@@ -890,13 +607,10 @@ function createFrame(character, ceremonial = false) {
   frame.append(inner);
 
   frame.addEventListener("click", () => {
-
     largeImage.src = imageSource;
     largeImage.alt = imageLabel;
     viewerTitle.textContent = imageLabel;
-
     viewer.showModal();
-
   });
 
   return frame;
@@ -905,13 +619,7 @@ function createFrame(character, ceremonial = false) {
 function createPrompt(label, content) {
 
   const section = element("div", "prompt-section");
-
-  const heading = element(
-    "div",
-    "section-label",
-    label
-  );
-
+  const heading = element("div", "section-label", label);
   const textarea = element("textarea", "prompt-box");
 
   textarea.value = content;
@@ -919,11 +627,7 @@ function createPrompt(label, content) {
   textarea.spellcheck = false;
   textarea.setAttribute("aria-label", label);
 
-  const button = element(
-    "button",
-    "copy-button",
-    "コピー"
-  );
+  const button = element("button", "copy-button", "コピー");
 
   button.type = "button";
   button.setAttribute("aria-live", "polite");
@@ -935,28 +639,23 @@ function createPrompt(label, content) {
     let success = false;
 
     try {
-
       if (navigator.clipboard && window.isSecureContext) {
         await navigator.clipboard.writeText(content);
         success = true;
       }
-
     } catch (error) {
       success = false;
     }
 
     if (!success) {
-
       try {
         textarea.focus();
         textarea.select();
         textarea.setSelectionRange(0, content.length);
-
         success = document.execCommand("copy");
       } catch (error) {
         success = false;
       }
-
     }
 
     button.textContent = success
@@ -977,7 +676,6 @@ function createPrompt(label, content) {
 }
 
 const container = document.getElementById("entities");
-const collectionImages = document.getElementById("collection-images");
 
 entities.forEach((character, index) => {
 
@@ -997,32 +695,19 @@ entities.forEach((character, index) => {
   identity.append(
     element("h2", "entity-name", character.name),
     element("div", "roman", character.roman),
-    element(
-      "div",
-      "costume-label",
-      "ORIGINAL WARDROBE"
-    )
+    element("div", "costume-label", "ORIGINAL WARDROBE")
   );
 
   article.append(identity);
 
   const details = element("details");
-
-  details.append(
-    element("summary", "", "生成資料をひらく")
-  );
+  details.append(element("summary", "", "生成資料をひらく"));
 
   const content = element("div", "detail-content");
 
   content.append(
-    createPrompt(
-      "APPEARANCE — 容姿",
-      character.appearance
-    ),
-    createPrompt(
-      "WARDROBE — 基本衣装",
-      character.outfit
-    )
+    createPrompt("APPEARANCE — 容姿", character.appearance),
+    createPrompt("WARDROBE — 基本衣装", character.outfit)
   );
 
   if (character.notes) {
@@ -1042,28 +727,7 @@ entities.forEach((character, index) => {
   article.append(details);
   container.append(article);
 
-  // 共通礼装は別の画像を使用
-
-  const collectionItem = element(
-    "div",
-    "collection-image"
-  );
-
-  collectionItem.append(
-    createFrame(character, true),
-    element("div", "roman", character.roman)
-  );
-
-  collectionImages.append(collectionItem);
-
 });
-
-document.getElementById("common-prompt").append(
-  createPrompt(
-    "PROMPT — 共通礼装",
-    commonOutfit
-  )
-);
 
 document.querySelector(".close")
   .addEventListener("click", () => viewer.close());
@@ -1088,11 +752,8 @@ if ("IntersectionObserver" in window && !reduced) {
       entries.forEach(entry => {
 
         if (entry.isIntersecting) {
-
           entry.target.classList.add("visible");
-
           observer.unobserve(entry.target);
-
         }
 
       });
